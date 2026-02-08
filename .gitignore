@@ -1,0 +1,25 @@
+######################################
+# Fichiers à ignorer lors des push git
+######################################
+
+# Fichiers OSX
+Thumbs.db
+.DS_Store
+
+# Autres fichiers pas souhaités
+
+# Fichiers logs
+*.log
+
+# Version compilées
+/web-app/WEB-INF
+build/
+/bin
+
+# Fichiers de contenu de la BD MySQL
+mysql/data/*
+mysql/data-test/*
+
+# Les fichiers dans node_modules qu'on peut télécharger avec la commande 'npm update'
+node_modules/*
+

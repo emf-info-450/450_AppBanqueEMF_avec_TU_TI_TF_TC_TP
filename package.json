@@ -1,0 +1,78 @@
+{
+    "name": "450-appbanque-avec-tu-ti-tf-tc-tp",
+    "version": "1.0.0",
+    "description": "Projet NodeJS pour l'application Banque EMF / Module 450",
+    "keywords": [
+        "node.js",
+        "application",
+        "mySQL",
+        "api",
+        "450"
+    ],
+    "homepage": "https://github.com/paul-friedli/",
+    "bugs": {
+        "url": "https://github.com/paul-friedli/450-appbanque-avec-tu-ti-tf-tc-tp/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/paul-friedli/450-appbanque-avec-tu-ti-tf-tc-tp.git"
+    },
+    "license": "MIT",
+    "author": "Paul Friedli",
+    "type": "module",
+    "main": "./src/server.js",
+    "directories": {
+        "test": "tests_integration"
+    },
+    "scripts": {
+        "start": "node ./src/server.js",
+        "ti": "vitest",
+        "ti:console": "vitest --watch",
+        "ti:ui": "npx vitest --ui",
+        "ti:junit-report": "vitest run --reporter=default --reporter=junit --outputFile=tests_integration/reports/junit.xml",
+        "ti:junit-report:show": "npx http-server tests_integration/reports -o tests.html",
+        "tf": "npx cypress open",
+        "tf:ui": "npx cypress open",
+        "tf:console": "npx cypress run",
+        "tc": "eslint . --config tests_conformite/eslint.config.js",
+        "tc:eslint": "eslint . --config tests_conformite/eslint.config.js",
+        "tc:autre": "node ./tests_conformite/check-const-preference.js",
+        "tp": "k6 run tests_performance/k6-load.js",
+        "tp:perf": "k6 run tests_performance/k6-load.js"
+    },
+    "dependencies": {
+        "@types/uuid": "^10.0.0",
+        "body-parser": "^2.2.0",
+        "compression": "^1.8.1",
+        "cors": "^2.8.5",
+        "dotenv": "^17.2.3",
+        "express": "^5.1.0",
+        "mysql2": "^3.14.1",
+        "supertest": "^7.1.4",
+        "swagger-jsdoc": "^6.2.8",
+        "swagger-ui-express": "^5.0.1",
+        "uuid": "^11.1.0"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.0.0",
+        "@types/uuid": "^10.0.0",
+        "@vitest/coverage-v8": "4.0.6",
+        "@vitest/ui": "4.0.6",
+        "body-parser": "^2.2.0",
+        "compression": "^1.8.1",
+        "cors": "^2.8.5",
+        "cypress": "^15.5.0",
+        "dotenv": "^17.2.3",
+        "eslint": "^9.0.0",
+        "express": "^5.1.0",
+        "globals": "^15.0.0",
+        "mysql2": "^3.14.1",
+        "supertest": "^7.1.4",
+        "swagger-jsdoc": "^6.2.8",
+        "swagger-ui-express": "^5.0.1",
+        "ts-node": "^1.7.1",
+        "uuid": "^11.1.0",
+        "vitest": "4.0.6",
+        "yaml": "^2.8.1"
+    }
+}

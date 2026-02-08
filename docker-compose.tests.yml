@@ -1,0 +1,46 @@
+################################################
+# Override de docker-compose.yml pour les tests
+################################################
+
+services:
+    service_mysql_tests:
+        image: mysql:lts
+        container_name: mysql_db_tests
+        restart: always
+        environment:
+            TZ: Europe/Zurich
+            MYSQL_ROOT_PASSWORD: example_root_password
+            MYSQL_DATABASE: db_banque_emf_tests
+            MYSQL_USER: emf
+            MYSQL_PASSWORD: emf123
+        ports:
+            - '3307:3306'
+        command: >-
+            --character-set-server=utf8mb4
+            --collation-server=utf8mb4_general_ci
+            --init-file=/docker-entrypoint-initdb.d/banque-tests.sql
+        volumes:
+            - mysql_data_tests:/var/lib/mysql
+            - ./mysql/banque-tests.sql:/docker-entrypoint-initdb.d/banque-tests.sql:ro
+
+    #######################################
+    # phpmyadmin
+    #######################################
+
+    service_phpmyadmin_tests:
+        image: phpmyadmin
+        container_name: phpmyadmin_tests
+        restart: always
+        environment:
+            TZ: Europe/Zurich
+            PMA_ARBITRARY: 1
+            PMA_HOST: service_mysql_tests
+            PMA_USER: emf
+            PMA_PASSWORD: emf123
+            PMA_PMADB: db_banque_emf_tests
+        ports:
+            - '8081:80'
+        depends_on:
+            - service_mysql_tests
+volumes:
+    mysql_data_tests:

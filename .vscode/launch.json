@@ -1,0 +1,140 @@
+{
+    // Utilisez IntelliSense pour en savoir plus sur les attributs possibles.
+    // Pointez pour afficher la description des attributs existants.
+    // Pour plus d'informations, visitez : https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Serveur (NodeJS local) => déboguer à l'aide de 'nodemon'",
+            "type": "node",
+            "request": "launch",
+            "runtimeExecutable": "nodemon",
+            "program": "${workspaceFolder}/src/server.js",
+            "restart": true,
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+            // "stopOnEntry": true
+        },
+        //
+        //  VOIR AVEC NICOLAS POUR REGLAGES CAR ON DOIT
+        //  POUVOIR DEBOGUER AUSSI LORSQUE NODEJS TOURNE
+        //  DANS DOCKER AVEC DES BREAKPOINTS DANS LE CODE
+        //  LA CA FONTIONNE PAS !?
+        //
+        // {
+        //     "name": "Serveur (NodeJS Docker) => attacher sur 9229",
+        //     "type": "node",
+        //     "request": "attach",
+        //     "address": "localhost",
+        //     "port": 9229,
+        //     "protocol": "inspector",
+        //     "restart": false,
+        //     "localRoot": "${workspaceFolder}",
+        //     "remoteRoot": "/usr/src/app"
+        // },
+        {
+            "name": "Client => déboguer avec Chrome sur [http://localhost]",
+            "type": "chrome",
+            "request": "launch",
+            // "port": 3000,
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}/src/public"
+        },
+        {
+            "name": "tests d'intégration => Vitest en mode UI (npm run ti:ui)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run ti:ui",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "NODE_ENV": "test"
+            }
+        },
+        {
+            "name": "tests d'intégration => Vitest en mode console (npm run tu)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run ti:console",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "NODE_ENV": "test"
+            }
+        },
+        {
+            "name": "tests d'intégration => Vitest (debug complet)",
+            "type": "node",
+            "request": "launch",
+            "program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
+            "args": [
+                "run",
+                "--config",
+                "${workspaceFolder}/vitest.config.js"
+            ],
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "NODE_ENV": "test"
+            },
+            "console": "integratedTerminal",
+            "smartStep": true,
+            "autoAttachChildProcesses": true
+        },
+        {
+            "name": "tests d'intégration => Vitest avec reporter junit pour CI (npm run ti:junit-report)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run ti:junit-report",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "NODE_ENV": "test"
+            }
+        },
+        {
+            "name": "tests d'intégration => Afficher rapport junit via serveur web statique (npm run ti:junit-report:show)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run ti:junit-report:show",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Tests fonctionnels => Cypress en mode interactif",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run tf:ui",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "NODE_ENV": "test"
+            }
+        },
+        {
+            "name": "Tests fonctionnels => Cypress en mode console",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run tf:console",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "NODE_ENV": "test"
+            }
+        },
+        {
+            "name": "Tests de conformité => Lancer tests eslint",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run tc:eslint",
+            "cwd": "${workspaceFolder}",
+        },
+        {
+            "name": "Tests de conformité => Lancer tests 'maison'",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run tc:autre",
+            "cwd": "${workspaceFolder}",
+        },
+        {
+            "name": "Tests de performance => Lancer k6",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run tp:perf",
+            "cwd": "${workspaceFolder}",
+        },
+    ]
+}

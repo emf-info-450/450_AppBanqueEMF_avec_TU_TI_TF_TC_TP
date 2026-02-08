@@ -1,0 +1,47 @@
+html {
+    font-family: 'Arial';
+    font-size: 80%;
+}
+
+.swagger-link {
+    font-size: 0.3em;
+}
+
+.footer-copyrights {
+    font-size: 0.8em;
+    text-align: center;
+}
+
+.footer-copyrights-logo {
+    height: 2em;
+    filter: brightness(0) saturate(100%) invert(16%) sepia(94%) saturate(5400%) hue-rotate(203deg) brightness(100%) contrast(101%);
+}
+
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.7);
+    /* voile blanc semi-transparent */
+    z-index: 1000;
+}
+
+.spinner {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #3498db;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
