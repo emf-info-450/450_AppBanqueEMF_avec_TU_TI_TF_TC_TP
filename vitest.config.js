@@ -4,9 +4,10 @@ export default defineConfig({
     test: {
         environment: 'node',
         setupFiles: ['./tests_integration/setup/test-env.js'],
+        include: ['tests_integration/**/*.spec.js'],
         watchExclude: [
             'node_modules',
-            'mysql',
+            'mysql'
         ],
         coverage: {
             provider: 'v8',

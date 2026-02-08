@@ -9,6 +9,7 @@ export default [
         ignores: [
             'node_modules/**',
             'mysql/**',
+            'tests_unitaires/**',
             'tests_fonctionnels/**',
             'tests_performance/**',
             'tests_integration/**'

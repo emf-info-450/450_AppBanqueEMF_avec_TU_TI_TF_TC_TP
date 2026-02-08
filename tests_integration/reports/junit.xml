@@ -1,99 +1,99 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="37" failures="0" errors="0" time="0.631926125">
-    <testsuite name="tests_integration/api/banque/client-creer.spec.js" timestamp="2026-02-06T12:41:01.267Z" hostname="WSTEMFB37-PFR-2.local" tests="4" failures="0" errors="0" skipped="0" time="0.062826083">
-        <testcase classname="tests_integration/api/banque/client-creer.spec.js" name="POST /api/banque/client/creer &gt; retourne 406 si le nom est manquant" time="0.024772542">
+<testsuites name="vitest tests" tests="37" failures="0" errors="0" time="0.559373458">
+    <testsuite name="tests_integration/api/banque/client-creer.spec.js" timestamp="2026-02-08T20:25:30.666Z" hostname="WSTEMFB37-PFR-2.local" tests="4" failures="0" errors="0" skipped="0" time="0.04662425">
+        <testcase classname="tests_integration/api/banque/client-creer.spec.js" name="POST /api/banque/client/creer &gt; retourne 406 si le nom est manquant" time="0.014712333">
         </testcase>
-        <testcase classname="tests_integration/api/banque/client-creer.spec.js" name="POST /api/banque/client/creer &gt; retourne 406 si le prénom est manquant" time="0.00161975">
+        <testcase classname="tests_integration/api/banque/client-creer.spec.js" name="POST /api/banque/client/creer &gt; retourne 406 si le prénom est manquant" time="0.001547916">
         </testcase>
-        <testcase classname="tests_integration/api/banque/client-creer.spec.js" name="POST /api/banque/client/creer &gt; crée un nouveau client et retourne 200" time="0.034249625">
+        <testcase classname="tests_integration/api/banque/client-creer.spec.js" name="POST /api/banque/client/creer &gt; crée un nouveau client et retourne 200" time="0.02778375">
         </testcase>
-        <testcase classname="tests_integration/api/banque/client-creer.spec.js" name="POST /api/banque/client/creer &gt; renvoie 500 lorsque la création du client échoue" time="0.001482875">
-        </testcase>
-    </testsuite>
-    <testsuite name="tests_integration/api/banque/clients-liste.spec.js" timestamp="2026-02-06T12:41:01.268Z" hostname="WSTEMFB37-PFR-2.local" tests="2" failures="0" errors="0" skipped="0" time="0.064157958">
-        <testcase classname="tests_integration/api/banque/clients-liste.spec.js" name="GET /api/banque/clients &gt; retourne la liste des clients avec un statut 200" time="0.061752875">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/clients-liste.spec.js" name="GET /api/banque/clients &gt; renvoie une erreur 500 lorsque la lecture en base échoue" time="0.001764959">
+        <testcase classname="tests_integration/api/banque/client-creer.spec.js" name="POST /api/banque/client/creer &gt; renvoie 500 lorsque la création du client échoue" time="0.00181125">
         </testcase>
     </testsuite>
-    <testsuite name="tests_integration/api/banque/compte-creer.spec.js" timestamp="2026-02-06T12:41:01.268Z" hostname="WSTEMFB37-PFR-2.local" tests="4" failures="0" errors="0" skipped="0" time="0.069948209">
-        <testcase classname="tests_integration/api/banque/compte-creer.spec.js" name="POST /api/banque/compte/creer &gt; retourne 406 si pk_client est manquant" time="0.019045667">
+    <testsuite name="tests_integration/api/banque/clients-liste.spec.js" timestamp="2026-02-08T20:25:30.667Z" hostname="WSTEMFB37-PFR-2.local" tests="2" failures="0" errors="0" skipped="0" time="0.026045708">
+        <testcase classname="tests_integration/api/banque/clients-liste.spec.js" name="GET /api/banque/clients &gt; retourne la liste des clients avec un statut 200" time="0.023375334">
         </testcase>
-        <testcase classname="tests_integration/api/banque/compte-creer.spec.js" name="POST /api/banque/compte/creer &gt; retourne 406 si iban est manquant" time="0.001494166">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/compte-creer.spec.js" name="POST /api/banque/compte/creer &gt; crée un nouveau compte de nom aléatoire et retourne 200" time="0.039410125">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/compte-creer.spec.js" name="POST /api/banque/compte/creer &gt; renvoie 500 lorsque la création en base échoue (simulation d&apos;un échec grâce aux mocks)" time="0.00835275">
+        <testcase classname="tests_integration/api/banque/clients-liste.spec.js" name="GET /api/banque/clients &gt; renvoie une erreur 500 lorsque la lecture en base échoue" time="0.001918959">
         </testcase>
     </testsuite>
-    <testsuite name="tests_integration/api/banque/compte-creer.unit.spec.js" timestamp="2026-02-06T12:41:01.268Z" hostname="WSTEMFB37-PFR-2.local" tests="3" failures="0" errors="0" skipped="0" time="0.00309975">
-        <testcase classname="tests_integration/api/banque/compte-creer.unit.spec.js" name="compteCreer controller (unit) &gt; valide la présence des paramètres requis" time="0.001543375">
+    <testsuite name="tests_integration/api/banque/compte-creer.spec.js" timestamp="2026-02-08T20:25:30.667Z" hostname="WSTEMFB37-PFR-2.local" tests="4" failures="0" errors="0" skipped="0" time="0.068120375">
+        <testcase classname="tests_integration/api/banque/compte-creer.spec.js" name="POST /api/banque/compte/creer &gt; retourne 406 si pk_client est manquant" time="0.019763292">
         </testcase>
-        <testcase classname="tests_integration/api/banque/compte-creer.unit.spec.js" name="compteCreer controller (unit) &gt; insère un compte puis confirme la création" time="0.000712416">
+        <testcase classname="tests_integration/api/banque/compte-creer.spec.js" name="POST /api/banque/compte/creer &gt; retourne 406 si iban est manquant" time="0.001416417">
         </testcase>
-        <testcase classname="tests_integration/api/banque/compte-creer.unit.spec.js" name="compteCreer controller (unit) &gt; déclenche un rollback si une écriture échoue" time="0.000260084">
+        <testcase classname="tests_integration/api/banque/compte-creer.spec.js" name="POST /api/banque/compte/creer &gt; crée un nouveau compte de nom aléatoire et retourne 200" time="0.035436">
         </testcase>
-    </testsuite>
-    <testsuite name="tests_integration/api/banque/compte-fermer.spec.js" timestamp="2026-02-06T12:41:01.269Z" hostname="WSTEMFB37-PFR-2.local" tests="3" failures="0" errors="0" skipped="0" time="0.075841208">
-        <testcase classname="tests_integration/api/banque/compte-fermer.spec.js" name="DELETE /api/banque/compte/fermer &gt; retourne 400 si l’iban est manquant" time="0.021801167">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/compte-fermer.spec.js" name="DELETE /api/banque/compte/fermer &gt; ferme un compte existant et renvoie 200" time="0.036642458">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/compte-fermer.spec.js" name="DELETE /api/banque/compte/fermer &gt; renvoie 500 lorsque le compte est introuvable" time="0.015644042">
+        <testcase classname="tests_integration/api/banque/compte-creer.spec.js" name="POST /api/banque/compte/creer &gt; renvoie 500 lorsque la création en base échoue (simulation d&apos;un échec grâce aux mocks)" time="0.009503042">
         </testcase>
     </testsuite>
-    <testsuite name="tests_integration/api/banque/compte-par-iban.spec.js" timestamp="2026-02-06T12:41:01.269Z" hostname="WSTEMFB37-PFR-2.local" tests="2" failures="0" errors="0" skipped="0" time="0.061318958">
-        <testcase classname="tests_integration/api/banque/compte-par-iban.spec.js" name="GET /api/banque/compte/:iban &gt; retourne le détail d’un compte existant" time="0.056784167">
+    <testsuite name="tests_integration/api/banque/compte-creer.unit.spec.js" timestamp="2026-02-08T20:25:30.667Z" hostname="WSTEMFB37-PFR-2.local" tests="3" failures="0" errors="0" skipped="0" time="0.002755542">
+        <testcase classname="tests_integration/api/banque/compte-creer.unit.spec.js" name="compteCreer controller (unit) &gt; valide la présence des paramètres requis" time="0.001529958">
         </testcase>
-        <testcase classname="tests_integration/api/banque/compte-par-iban.spec.js" name="GET /api/banque/compte/:iban &gt; renvoie 500 lorsque la base renvoie une erreur" time="0.002689209">
+        <testcase classname="tests_integration/api/banque/compte-creer.unit.spec.js" name="compteCreer controller (unit) &gt; insère un compte puis confirme la création" time="0.000389958">
         </testcase>
-    </testsuite>
-    <testsuite name="tests_integration/api/banque/compte-par-iban.unit.spec.js" timestamp="2026-02-06T12:41:01.269Z" hostname="WSTEMFB37-PFR-2.local" tests="3" failures="0" errors="0" skipped="0" time="0.002808959">
-        <testcase classname="tests_integration/api/banque/compte-par-iban.unit.spec.js" name="compte-par-iban controller (unit) &gt; retourne 400 quand l’iban est manquant" time="0.001539542">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/compte-par-iban.unit.spec.js" name="compte-par-iban controller (unit) &gt; retourne 200 quand les données sont trouvées" time="0.000430667">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/compte-par-iban.unit.spec.js" name="compte-par-iban controller (unit) &gt; retourne 500 lorsqu’une requête échoue" time="0.000233834">
+        <testcase classname="tests_integration/api/banque/compte-creer.unit.spec.js" name="compteCreer controller (unit) &gt; déclenche un rollback si une écriture échoue" time="0.000242292">
         </testcase>
     </testsuite>
-    <testsuite name="tests_integration/api/banque/compte-retirer-montant.spec.js" timestamp="2026-02-06T12:41:01.269Z" hostname="WSTEMFB37-PFR-2.local" tests="4" failures="0" errors="0" skipped="0" time="0.062976">
-        <testcase classname="tests_integration/api/banque/compte-retirer-montant.spec.js" name="POST /api/banque/compte/retirer &gt; retourne 406 si l’iban est manquant" time="0.019679666">
+    <testsuite name="tests_integration/api/banque/compte-fermer.spec.js" timestamp="2026-02-08T20:25:30.667Z" hostname="WSTEMFB37-PFR-2.local" tests="3" failures="0" errors="0" skipped="0" time="0.072426625">
+        <testcase classname="tests_integration/api/banque/compte-fermer.spec.js" name="DELETE /api/banque/compte/fermer &gt; retourne 400 si l’iban est manquant" time="0.025629083">
         </testcase>
-        <testcase classname="tests_integration/api/banque/compte-retirer-montant.spec.js" name="POST /api/banque/compte/retirer &gt; retourne 406 si le montant est invalide" time="0.002637542">
+        <testcase classname="tests_integration/api/banque/compte-fermer.spec.js" name="DELETE /api/banque/compte/fermer &gt; ferme un compte existant et renvoie 200" time="0.042488334">
         </testcase>
-        <testcase classname="tests_integration/api/banque/compte-retirer-montant.spec.js" name="POST /api/banque/compte/retirer &gt; retire le montant demandé et enregistre un mouvement" time="0.036006292">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/compte-retirer-montant.spec.js" name="POST /api/banque/compte/retirer &gt; renvoie 500 si le compte est introuvable" time="0.0034545">
+        <testcase classname="tests_integration/api/banque/compte-fermer.spec.js" name="DELETE /api/banque/compte/fermer &gt; renvoie 500 lorsque le compte est introuvable" time="0.003515875">
         </testcase>
     </testsuite>
-    <testsuite name="tests_integration/api/banque/compte-verser-montant.spec.js" timestamp="2026-02-06T12:41:01.270Z" hostname="WSTEMFB37-PFR-2.local" tests="4" failures="0" errors="0" skipped="0" time="0.074031375">
-        <testcase classname="tests_integration/api/banque/compte-verser-montant.spec.js" name="POST /api/banque/compte/verser &gt; retourne 406 si l’iban est manquant" time="0.019175875">
+    <testsuite name="tests_integration/api/banque/compte-par-iban.spec.js" timestamp="2026-02-08T20:25:30.668Z" hostname="WSTEMFB37-PFR-2.local" tests="2" failures="0" errors="0" skipped="0" time="0.062310708">
+        <testcase classname="tests_integration/api/banque/compte-par-iban.spec.js" name="GET /api/banque/compte/:iban &gt; retourne le détail d’un compte existant" time="0.059108208">
         </testcase>
-        <testcase classname="tests_integration/api/banque/compte-verser-montant.spec.js" name="POST /api/banque/compte/verser &gt; retourne 406 si le montant est invalide" time="0.003644458">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/compte-verser-montant.spec.js" name="POST /api/banque/compte/verser &gt; verse le montant demandé et enregistre un mouvement" time="0.045766583">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/compte-verser-montant.spec.js" name="POST /api/banque/compte/verser &gt; renvoie 500 si le compte est introuvable" time="0.004557083">
+        <testcase classname="tests_integration/api/banque/compte-par-iban.spec.js" name="GET /api/banque/compte/:iban &gt; renvoie 500 lorsque la base renvoie une erreur" time="0.002343583">
         </testcase>
     </testsuite>
-    <testsuite name="tests_integration/api/banque/compte-virement.spec.js" timestamp="2026-02-06T12:41:01.270Z" hostname="WSTEMFB37-PFR-2.local" tests="6" failures="0" errors="0" skipped="0" time="0.096615167">
-        <testcase classname="tests_integration/api/banque/compte-virement.spec.js" name="POST /api/banque/compte/virement &gt; retourne 406 si l’iban source est manquant" time="0.018915">
+    <testsuite name="tests_integration/api/banque/compte-par-iban.unit.spec.js" timestamp="2026-02-08T20:25:30.668Z" hostname="WSTEMFB37-PFR-2.local" tests="3" failures="0" errors="0" skipped="0" time="0.002676209">
+        <testcase classname="tests_integration/api/banque/compte-par-iban.unit.spec.js" name="compte-par-iban controller (unit) &gt; retourne 400 quand l’iban est manquant" time="0.001506166">
         </testcase>
-        <testcase classname="tests_integration/api/banque/compte-virement.spec.js" name="POST /api/banque/compte/virement &gt; retourne 406 si l’iban destination est manquant" time="0.004398708">
+        <testcase classname="tests_integration/api/banque/compte-par-iban.unit.spec.js" name="compte-par-iban controller (unit) &gt; retourne 200 quand les données sont trouvées" time="0.000361042">
         </testcase>
-        <testcase classname="tests_integration/api/banque/compte-virement.spec.js" name="POST /api/banque/compte/virement &gt; retourne 406 si les ibans sont identiques" time="0.004844791">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/compte-virement.spec.js" name="POST /api/banque/compte/virement &gt; retourne 406 si le montant est invalide" time="0.00190025">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/compte-virement.spec.js" name="POST /api/banque/compte/virement &gt; effectue un virement entre deux comptes" time="0.046873125">
-        </testcase>
-        <testcase classname="tests_integration/api/banque/compte-virement.spec.js" name="POST /api/banque/compte/virement &gt; renvoie 500 si un des comptes est introuvable" time="0.018241917">
+        <testcase classname="tests_integration/api/banque/compte-par-iban.unit.spec.js" name="compte-par-iban controller (unit) &gt; retourne 500 lorsqu’une requête échoue" time="0.00021775">
         </testcase>
     </testsuite>
-    <testsuite name="tests_integration/api/banque/comptes-liste.spec.js" timestamp="2026-02-06T12:41:01.270Z" hostname="WSTEMFB37-PFR-2.local" tests="2" failures="0" errors="0" skipped="0" time="0.058302458">
-        <testcase classname="tests_integration/api/banque/comptes-liste.spec.js" name="GET /api/banque/comptes &gt; retourne la liste des comptes avec un statut 200" time="0.053702333">
+    <testsuite name="tests_integration/api/banque/compte-retirer-montant.spec.js" timestamp="2026-02-08T20:25:30.668Z" hostname="WSTEMFB37-PFR-2.local" tests="4" failures="0" errors="0" skipped="0" time="0.069487625">
+        <testcase classname="tests_integration/api/banque/compte-retirer-montant.spec.js" name="POST /api/banque/compte/retirer &gt; retourne 406 si l’iban est manquant" time="0.0153105">
         </testcase>
-        <testcase classname="tests_integration/api/banque/comptes-liste.spec.js" name="GET /api/banque/comptes &gt; renvoie une erreur 500 lorsque la lecture en base échoue (simulation d&apos;un échec grâce aux mocks)" time="0.00333025">
+        <testcase classname="tests_integration/api/banque/compte-retirer-montant.spec.js" name="POST /api/banque/compte/retirer &gt; retourne 406 si le montant est invalide" time="0.001513625">
+        </testcase>
+        <testcase classname="tests_integration/api/banque/compte-retirer-montant.spec.js" name="POST /api/banque/compte/retirer &gt; retire le montant demandé et enregistre un mouvement" time="0.045444">
+        </testcase>
+        <testcase classname="tests_integration/api/banque/compte-retirer-montant.spec.js" name="POST /api/banque/compte/retirer &gt; renvoie 500 si le compte est introuvable" time="0.006007">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests_integration/api/banque/compte-verser-montant.spec.js" timestamp="2026-02-08T20:25:30.668Z" hostname="WSTEMFB37-PFR-2.local" tests="4" failures="0" errors="0" skipped="0" time="0.088757167">
+        <testcase classname="tests_integration/api/banque/compte-verser-montant.spec.js" name="POST /api/banque/compte/verser &gt; retourne 406 si l’iban est manquant" time="0.030133958">
+        </testcase>
+        <testcase classname="tests_integration/api/banque/compte-verser-montant.spec.js" name="POST /api/banque/compte/verser &gt; retourne 406 si le montant est invalide" time="0.001361416">
+        </testcase>
+        <testcase classname="tests_integration/api/banque/compte-verser-montant.spec.js" name="POST /api/banque/compte/verser &gt; verse le montant demandé et enregistre un mouvement" time="0.048701459">
+        </testcase>
+        <testcase classname="tests_integration/api/banque/compte-verser-montant.spec.js" name="POST /api/banque/compte/verser &gt; renvoie 500 si le compte est introuvable" time="0.0072995">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests_integration/api/banque/compte-virement.spec.js" timestamp="2026-02-08T20:25:30.668Z" hostname="WSTEMFB37-PFR-2.local" tests="6" failures="0" errors="0" skipped="0" time="0.089877916">
+        <testcase classname="tests_integration/api/banque/compte-virement.spec.js" name="POST /api/banque/compte/virement &gt; retourne 406 si l’iban source est manquant" time="0.020253958">
+        </testcase>
+        <testcase classname="tests_integration/api/banque/compte-virement.spec.js" name="POST /api/banque/compte/virement &gt; retourne 406 si l’iban destination est manquant" time="0.002252417">
+        </testcase>
+        <testcase classname="tests_integration/api/banque/compte-virement.spec.js" name="POST /api/banque/compte/virement &gt; retourne 406 si les ibans sont identiques" time="0.001316042">
+        </testcase>
+        <testcase classname="tests_integration/api/banque/compte-virement.spec.js" name="POST /api/banque/compte/virement &gt; retourne 406 si le montant est invalide" time="0.004066209">
+        </testcase>
+        <testcase classname="tests_integration/api/banque/compte-virement.spec.js" name="POST /api/banque/compte/virement &gt; effectue un virement entre deux comptes" time="0.046627667">
+        </testcase>
+        <testcase classname="tests_integration/api/banque/compte-virement.spec.js" name="POST /api/banque/compte/virement &gt; renvoie 500 si un des comptes est introuvable" time="0.012236291">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests_integration/api/banque/comptes-liste.spec.js" timestamp="2026-02-08T20:25:30.669Z" hostname="WSTEMFB37-PFR-2.local" tests="2" failures="0" errors="0" skipped="0" time="0.030291333">
+        <testcase classname="tests_integration/api/banque/comptes-liste.spec.js" name="GET /api/banque/comptes &gt; retourne la liste des comptes avec un statut 200" time="0.027712334">
+        </testcase>
+        <testcase classname="tests_integration/api/banque/comptes-liste.spec.js" name="GET /api/banque/comptes &gt; renvoie une erreur 500 lorsque la lecture en base échoue (simulation d&apos;un échec grâce aux mocks)" time="0.001910542">
         </testcase>
     </testsuite>
 </testsuites>
