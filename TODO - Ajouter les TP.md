@@ -26,6 +26,7 @@ L'objectif n'est pas de tester la logique métier, mais de vérifier **la rapidi
 On sépare bien les tests par type :
 
 ```text
+/tests_unitaires
 /tests_integration
 /tests_fonctionnels
 /tests_conformite

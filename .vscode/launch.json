@@ -41,6 +41,26 @@
             "webRoot": "${workspaceFolder}/src/public"
         },
         {
+            "name": "tests unitaires => Jest en mode interactif (npm run tu:ui)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run tu:ui",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "NODE_ENV": "test"
+            }
+        },
+        {
+            "name": "tests unitaires => Jest en mode console (npm run tu)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run tu",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "NODE_ENV": "test"
+            }
+        },
+        {
             "name": "tests d'intégration => Vitest en mode UI (npm run ti:ui)",
             "type": "node-terminal",
             "request": "launch",

@@ -1,4 +1,4 @@
-name: tests d'intégration avec vitest
+name: Tests d'intégration avec vitest
 
 on:
     push:

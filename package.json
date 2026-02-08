@@ -26,6 +26,9 @@
     },
     "scripts": {
         "start": "node ./src/server.js",
+        "tu": "NODE_OPTIONS=--experimental-vm-modules jest",
+        "tu:console": "NODE_OPTIONS=--experimental-vm-modules jest",
+        "tu:ui": "NODE_OPTIONS=--experimental-vm-modules jest --watch",
         "ti": "vitest",
         "ti:console": "vitest --watch",
         "ti:ui": "npx vitest --ui",
@@ -73,6 +76,7 @@
         "ts-node": "^1.7.1",
         "uuid": "^11.1.0",
         "vitest": "4.0.6",
-        "yaml": "^2.8.1"
+        "yaml": "^2.8.1",
+        "jest": "^30.0.0"
     }
 }
