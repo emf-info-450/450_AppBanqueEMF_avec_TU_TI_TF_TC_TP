@@ -1,5 +1,9 @@
 <h1>Module 450<br>Application Banque EMF avec TU, TI, TF, TC et TP</h1>
 
+État de la CI : ![Tests unitaires](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_unitaires.yml/badge.svg)
+![Tests intégration](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_integration.yml/badge.svg)
+![Tests fonctionnels](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_fonctionnels.yml/badge.svg)
+
 Application `Banque EMF` avec :
 
 - **TU** - tests unitaires
