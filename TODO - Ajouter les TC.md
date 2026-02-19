@@ -31,34 +31,43 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  // Regles de base recommandees par ESLint (erreurs, variables inutilisees, etc.)
+  // Base recommandee ESLint : erreurs communes + oublis classiques.
   js.configs.recommended,
   {
-    // On ignore les dossiers generes ou trop bruyants
+    // On evite de polluer le lint avec des dossiers externes ou hors perimetre.
     ignores: [
       'node_modules/**',
       'mysql/**',
-      'tests_fonctionnels/cypress/videos/**',
-      'tests_fonctionnels/cypress/screenshots/**',
-      'tests_integration/reports/**',
+      'tests_unitaires/**',
+      'tests_fonctionnels/**',
+      'tests_performance/**',
+      'tests_integration/**',
     ],
   },
   {
-    // Configuration par defaut pour le code NodeJS
-    files: ['**/*.js', '**/*.mjs', '**/*.cjs'],
+    // Configuration unique du projet : uniquement des fichiers .js.
+    files: ['**/*.js'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: {
-        ...globals.node,
-      },
+      globals: globals.node,
+    },
+    rules: {
+      // Override d'une regle "recommended" :
+      // passe en warning + autorise les variables prefixees "_" (ignorees volontairement).
+      'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+
+      // Override d'une regle "recommended" :
+      // utile pendant les exercices, surtout dans les blocs catch temporaires.
+      'no-empty': ['warn', { allowEmptyCatch: true }],
     },
   },
   {
-    // Configuration specifique pour le front (navigateur)
+    // Pour le front : on ajoute les globals navigateur.
     files: ['src/public/**/*.js'],
     languageOptions: {
       globals: {
+        ...globals.node,
         ...globals.browser,
       },
     },
@@ -68,10 +77,10 @@ export default [
 
 Cette configuration :
 
-- active les règles recommandées ESLint
-- ignore les dossiers générés (vidéos, reports, etc.)
+- active les regles recommandees ESLint
+- ignore les dossiers hors perimetre
 - permet le code **Node** et **Browser**
-- ignore tout le dossier des tests d'intégration pour rester simple
+- montre 2 exemples d'override pedagogiques de regles recommandees
 
 ### Pourquoi 2 blocs (Node et Browser) ?
 
@@ -95,7 +104,8 @@ Dans `package.json` :
 ```json
 {
   "scripts": {
-    "test:conformite": "eslint . --config tests_conformite/eslint.config.js"
+    "tc": "eslint . --config tests_conformite/eslint.config.js",
+    "tc:eslint": "eslint . --config tests_conformite/eslint.config.js"
   }
 }
 ```
@@ -103,7 +113,7 @@ Dans `package.json` :
 ## 5) Lancer le test
 
 ```bash
-npm run test:conformite
+npm run tc
 ```
 
 ESLint affichera la liste des fichiers et les erreurs détectées.
@@ -113,6 +123,7 @@ ESLint affichera la liste des fichiers et les erreurs détectées.
 - **Ne mets pas** ESLint dans les dépendances de production.
 - Un lint **ne remplace pas** les tests d'intégration.
 - Garde les regles simples pour que les apprentis puissent comprendre les erreurs.
+- Commence avec des `warn`, puis passe progressivement en `error` quand l'equipe est a l'aise.
 
 ---
 

@@ -2,10 +2,10 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-    // Base recommended rules from ESLint (syntax errors, unused vars, etc.)
+    // Base recommandee ESLint : erreurs communes + oublis classiques.
     js.configs.recommended,
     {
-        // Ignore generated/third‑party folders
+        // On evite de polluer le lint avec des dossiers externes ou hors perimetre.
         ignores: [
             'node_modules/**',
             'mysql/**',
@@ -16,26 +16,35 @@ export default [
         ],
     },
     {
-        // Configuration par defaut pour le code NodeJS :
-        // - autorise la syntaxe moderne
-        // - autorise import/export
-        // - declare les globals Node (process, __dirname, Buffer, etc.)
-        files: ['**/*.js', '**/*.mjs', '**/*.cjs'],
+        // Configuration unique du projet : uniquement des fichiers .js.
+        files: ['**/*.js'],
         languageOptions: {
             ecmaVersion: 'latest',
             sourceType: 'module',
-            globals: {
-                ...globals.node,
-            },
+            globals: globals.node,
+        },
+        rules: {
+            // Override d'une regle "recommended" :
+            // - passe en warning pour aider les apprentis a avancer progressivement
+            // - autorise les variables/params prefixes par "_" (valeur volontairement ignoree)
+            'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+
+            // Override d'une regle "recommended" :
+            // un bloc vide peut arriver de maniere pedagogique dans un catch en cours d'exercice.
+            'no-empty': ['warn', { allowEmptyCatch: true }],
+            
+            // Override d'une regle "recommended" :
+            // Regle de style : on impose les points-virgules pour eviter les erreurs d'insertion automatique.
+            'semi': ['warn', 'always']
         },
     },
     {
-        // Configuration specifique pour le front (navigateur) :
-        // - declare window, document, fetch, etc.
-        // Sans ca, ESLint croirait que ces variables n'existent pas.
+        // Pour le front : on ajoute les globals navigateur.
+        // On conserve aussi les globals Node pour ne pas perdre "process" si utilise cote front.
         files: ['src/public/**/*.js'],
         languageOptions: {
             globals: {
+                ...globals.node,
                 ...globals.browser,
             },
         },
