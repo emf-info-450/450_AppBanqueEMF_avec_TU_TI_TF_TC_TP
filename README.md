@@ -5,7 +5,7 @@ Application `Banque EMF` avec :
 - **TU** - tests unitaires => **CI :** ![Tests unitaires](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_unitaires.yml/badge.svg)
 - **TI** - tests d'intégration => **CI :** ![Tests intégration](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_integration.yml/badge.svg)
 - **TF** - Tests Fonctionnels => **CI :** ![Tests fonctionnels](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_fonctionnels.yml/badge.svg)
-- **TC** - Tests de Conformité
+- **TC** - tests de conformité => **CI :** ![Tests conformite](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_conformite.yml/badge.svg)
 - **TP** - Tests de Performance
 
 <h2>Table des matières :</h2>
@@ -94,6 +94,7 @@ Des automatismes GitHub de CI ont été ajoutés dans ce projet afin :
 
 - d'exécuter automatiquement l'ensemble des tests d'intégration lorsqu'un nouveau commit/push est fait sur la branche `main` (Voir [.github/workflows/tests_integration.yml](.github/workflows/tests_integration.yml))
 - d'exécuter automatiquement l'ensemble des tests fonctionnels lorsqu'un nouveau commit/push est fait sur la branche `main` (Voir [.github/workflows/tests_fonctionnels.yml](.github/workflows/tests_fonctionnels.yml))
+- d'exécuter automatiquement l'ensemble des tests de conformité lorsqu'un nouveau commit/push est fait sur la branche `main` (Voir [.github/workflows/tests_conformite.yml](.github/workflows/tests_conformite.yml))
 
 ## 6. Travail à réaliser
 
@@ -102,7 +103,7 @@ Votre mission consistera à ajouter progressivement...
 - **TU** - tests unitaires (voir [TODO - Ajouter les TU.md](/TODO%20-%20Ajouter%20les%20TU.md))
 - **TI** - tests d'intégration (voir [TODO - Ajouter les TI.md](/TODO%20-%20Ajouter%20les%20TI.md))
 - **TF** - Tests Fonctionnels (voir [TODO - Ajouter les TF.md](/TODO%20-%20Ajouter%20les%20TF.md))
-- **TC** - Tests de Conformité (voir [TODO - Ajouter les TC.md](/TODO%20-%20Ajouter%20les%20TC.md))
+- **TC** - tests de conformité (voir [TODO - Ajouter les TC.md](/TODO%20-%20Ajouter%20les%20TC.md))
 - **TP** - Tests de Performance (voir [TODO - Ajouter les TP.md](/TODO%20-%20Ajouter%20les%20TP.md))
 
 ...à votre application/projet afin de la rendre **la plus robuste et professionnelle possible**.
