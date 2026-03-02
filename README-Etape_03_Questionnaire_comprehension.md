@@ -4,7 +4,7 @@
 
 ## Objectifs et démarche
 
-Vous permettre de vous lancer dans votre propre projet simple, mettant en oeuvre cette infrastructure NodeJS, MongoDB et Redis dont vous aurez compris les principales pièces de puzzle en oeuvre.
+Vous permettre de vous lancer dans votre propre projet simple, mettant en oeuvre cette infrastructure NodeJS et MySQL dont vous aurez compris les principales pièces de puzzle en oeuvre.
 
 Vous pourrez ainsi ensuite adapter certaines parties déjà fournies et en rajouter d'autres pour parvenir à réaliser votre propre projet personnel.
 
@@ -24,11 +24,11 @@ Si vous êtes bloqué sur une question, passez à la suivante et revenez ensuite
 
 ### A) Questions "configuration"
 
-1) Que faut-il décommenter afin que chaque (re)démarrage de MongoDB ne parte pas d'une BD vide mais conserve les données de la fois précédente ?
+1) Que faut-il décommenter afin que chaque (re)démarrage de MySQL ne parte pas d'une BD vide mais conserve les données de la fois précédente ?
 
         Votre réponse ici
 
-2) Dans quel fichier se trouve la configuration des N° de port souhaités pour notre instance Redis et pour notre serveur NodeJS ?
+2) Dans quel fichier se trouve la configuration des N° de port souhaités pour notre instance MySQL et pour notre serveur NodeJS ?
 
         Votre réponse ici
 

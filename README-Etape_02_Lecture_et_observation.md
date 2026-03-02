@@ -209,9 +209,9 @@ Le fichiers ci-dessous contiennent la configuration pour les workflow de CI sur 
 
 #### Base de données MySQL
 
-Dans cette partie on trouve les **données** MongoDB.
+Dans cette partie on trouve les **données** MySQL.
 
-Deux fichiers JSON vous sont donnés, ils contiennent toutes les données sur les conseillers fédéraux et sur les cantons Suisses. Le fichier png est un screen-shot qui vous montrera les noms à utiliser pour la base de données MongoDB et pour ses collections de données.
+Deux fichiers sql vous sont donnés, pour constituer et peupler la base de données de production et celle de test. Vous trouverez également une capture d'écran du schéma ainsi que le fichier Workbench de la DB.
 
 ```text
  |-mysql
