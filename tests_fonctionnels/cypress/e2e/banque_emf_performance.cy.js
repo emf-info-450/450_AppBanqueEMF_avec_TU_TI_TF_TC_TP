@@ -1,4 +1,4 @@
-describe('Tests fonctionnels de l\'application BanqueEMF', () => {
+describe('Tests end to end (fonctionnels) de l\'application BanqueEMF', () => {
 
     beforeEach(() => {
         // Avant toute chose, charge la page comme un "refresh" à chaque fois...

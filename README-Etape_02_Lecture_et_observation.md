@@ -203,7 +203,7 @@ Le fichiers ci-dessous contiennent la configuration pour les workflow de CI sur 
 ```text
  |-.github
  | |-workflows
- | | |-tests_fonctionnels.yml  => config du workflow de CI pour les tests fonctionnels
+ | | |-tests_fonctionnels.yml  => config du workflow de CI pour les tests end to end (fonctionnels)
  | | |-tests_integration.yml     => config du workflow de CI pour les tests d'intégration
 ```
 

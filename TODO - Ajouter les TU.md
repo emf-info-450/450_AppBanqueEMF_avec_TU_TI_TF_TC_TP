@@ -111,7 +111,7 @@ Tu dois voir un test vert. Ensuite, crée tes vrais tests unitaires dans `/tests
 ## 8) Rappels importants
 
 - **Ne mets pas** les tests unitaires dans `/tests`.
-- **Sépare** clairement les tests unitaires des tests d'intégration et des tests fonctionnels.
+- **Sépare** clairement les tests unitaires des tests d'intégration et des tests end to end (fonctionnels).
 - En ESM, tes fichiers de tests utilisent `import` (pas `require`).
 - L'option `NODE_OPTIONS=--experimental-vm-modules` évite l'erreur `Cannot use import statement outside a module`.
 

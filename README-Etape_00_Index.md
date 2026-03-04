@@ -1,4 +1,4 @@
-<h1>Module 450<br>Application Banque EMF avec TU, TF, TC et TP</h1>
+<h1>Module 450<br>Application Banque EMF avec TU, TI, TF, TC et TP</h1>
 
 ## Objectifs
 

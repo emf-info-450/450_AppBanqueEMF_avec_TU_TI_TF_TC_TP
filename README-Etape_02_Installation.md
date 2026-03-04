@@ -11,6 +11,7 @@ Extensions VSC qui vous faciliterons la vie, garantirons le respect de certains 
 - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 - [Markdown All in One](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one)
 - [markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint)
+- [docker](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker)
 
 ### Outil N°1 - Docker Desktop
 
@@ -20,11 +21,7 @@ Déjà installé durant le module 165 et l'utilisation de MongoDB.
 
 Ce navigateur est nécessaire pour le débogage de l'application.
 
-### Outil N°3 - MongoDB Compass
-
-Installé également durant le module et nécessaire pour la gestion des données de MongoDB.
-
-### Outil N°4 - NodeJS
+### Outil N°3 - NodeJS
 
 **Node.js** est un **environnement d'exécution JavaScript côté serveur** basé sur le moteur V8 de Chrome, permettant d'exécuter du code JavaScript hors du navigateur. Il est souvent utilisé pour créer des **backends web** grâce à son architecture **asynchrone et événementielle**, qui le rend particulièrement performant pour gérer des requêtes simultanées. Avec des frameworks comme **Express.js**, Node.js permet de créer des API REST, des applications en temps réel et des serveurs web performants et évolutifs.
 
@@ -32,8 +29,7 @@ Installé également durant le module et nécessaire pour la gestion des donnée
 
 - Téléchargez et installez la dernière version de NodeJS (<https://nodejs.org/en/download>)  
   ⚠️ Fermez absolument toutes les applications ouvertes !
-- Lors de l'installation de NodeJS veillez à **Cocher l'option "Automatically install the necessary tools."**
-- Cette option fera qu'un script sera lancé automatiquement à la fin de l'installation de NodeJS. Il **peut prendre pas mal de temps, il faut le laisser finir proprement**.
+- Lors de l'installation de NodeJS veillez à **Cocher l'option "Automatically install the necessary tools."** Cette option fera qu'un script sera lancé automatiquement à la fin de l'installation de NodeJS. Il **peut prendre pas mal de temps, il faut le laisser finir proprement**.
 - Pour terminer, dans une console, lancez la commande suivante pour installer nodemon (une version de NodeJS qui redémarrera tout automatiquement à chaque fois qu'un fichier est modifié, très utile en mode développement) :
 
     ```bash
@@ -77,6 +73,24 @@ Serveur démarré et à l'écoute sur le port N°3000
 
 SERVER IS NOW SUCCESSFULLY RUNNING...
 ```
+
+### Outil N°4 - k6
+
+**K6** est un outil open-source de **test de performance** utilisé pour mesurer la capacité et la stabilité d’une application (API, site web, microservices, etc.) sous charge.
+
+#### Windows
+
+Au point précédent lors de l'installation de Node.js, chocolatey a du être également installé. Vous pouvez donc l'utiliser pour installer k6.
+
+`choco install k6`
+
+#### MacOS
+
+`brew install k6`
+
+#### Linux
+
+`sudo apt install k6`
 
 ## Retour à la consigne principale
 

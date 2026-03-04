@@ -122,8 +122,6 @@ ESLint affichera la liste des fichiers et les erreurs détectées.
 
 - **Ne mets pas** ESLint dans les dépendances de production.
 - Un lint **ne remplace pas** les tests d'intégration.
-- Garde les regles simples pour que les apprentis puissent comprendre les erreurs.
-- Commence avec des `warn`, puis passe progressivement en `error` quand l'equipe est a l'aise.
 
 ---
 

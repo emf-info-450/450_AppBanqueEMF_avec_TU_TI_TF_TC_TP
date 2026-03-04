@@ -7,13 +7,7 @@ Ce guide accompagne l'apprenti, pas à pas, pour mettre en place un test de perf
 - NodeJS + npm installés
 - Projet initialisé (ex: `package.json` déjà présent)
 - L'application doit pouvoir tourner en local (backend + base de données)
-- **K6 installé en prérequis** sur la machine
-
-Exemples d'installation (selon l'OS) :
-
-- macOS : `brew install k6`
-- Windows (choco) : `choco install k6`
-- Linux (apt) : `sudo apt install k6`
+- **K6 installé en prérequis** sur la machine (voir [Etape 02 - Installation](README-Etape_02_Installation.md))
 
 ## 2) C'est quoi K6 ?
 
@@ -108,7 +102,6 @@ BASE_URL=http://localhost:3000 npm run test:perf
 - **Ne mets pas** les tests de performance dans `/tests`.
 - **Sépare** clairement les tests de performance des tests d'intégration et fonctionnels.
 - Un test de performance valide le **temps de réponse** et le **taux d'erreur**, pas la logique métier.
-- Garde des seuils simples et compréhensibles pour les apprentis.
 
 ---
 

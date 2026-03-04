@@ -1,6 +1,6 @@
-# Guide simple — Ajouter les tests fonctionnels (Cypress)
+# Guide simple — Ajouter les tests end to end (fonctionnels) (Cypress)
 
-Ce guide accompagne l'apprenti, pas à pas, pour mettre en place les tests fonctionnels **Cypress** dans un projet NodeJS, en suivant la même organisation que ce projet (tests séparés sous `/tests_fonctionnels`, et **pas** dans `/tests`).
+Ce guide accompagne l'apprenti, pas à pas, pour mettre en place les tests end to end (fonctionnels) **Cypress** dans un projet NodeJS, en suivant la même organisation que ce projet (tests séparés sous `/tests_fonctionnels`, et **pas** dans `/tests`).
 
 ## 1) Prérequis
 
@@ -28,7 +28,7 @@ On sépare bien les tests par type :
 /tests_performance
 ```
 
-Les tests fonctionnels sont **exclusivement** dans `/tests_fonctionnels`.
+Les tests end to end (fonctionnels) sont **exclusivement** dans `/tests_fonctionnels`.
 
 ## 4) Configuration Cypress
 
@@ -78,7 +78,7 @@ Ces entrées facilitent le lancement depuis VS Code :
 
 ```json
 {
-  "name": "Tests fonctionnels => Cypress en mode interactif",
+  "name": "Tests end to end => Cypress en mode interactif",
   "type": "node-terminal",
   "request": "launch",
   "command": "npx cypress open",
@@ -89,7 +89,7 @@ Ces entrées facilitent le lancement depuis VS Code :
 
 ```json
 {
-  "name": "Tests fonctionnels => Cypress en mode console",
+  "name": "Tests end to end => Cypress en mode console",
   "type": "node-terminal",
   "request": "launch",
   "command": "npx cypress run",
@@ -98,7 +98,7 @@ Ces entrées facilitent le lancement depuis VS Code :
 }
 ```
 
-## 7) Ton tout premier test fonctionnel ultra simple
+## 7) Ton tout premier test end to end (fonctionnel) ultra simple
 
 1) Démarre l'application (backend + frontend) en local.
 2) Crée un fichier `tests_fonctionnels/cypress/e2e/premier-test.cy.js` :
@@ -124,14 +124,14 @@ Ou en mode console :
 npx cypress run
 ```
 
-Tu dois voir un test vert. Ensuite, crée tes vrais tests fonctionnels dans `tests_fonctionnels/cypress/e2e`.
+Tu dois voir un test vert. Ensuite, crée tes vrais tests end to end (fonctionnels) dans `tests_fonctionnels/cypress/e2e`.
 
 ## 8) Rappels importants
 
-- **Ne mets pas** les tests fonctionnels dans `/tests`.
-- **Sépare** clairement les tests fonctionnels des tests d'intégration.
-- Les tests fonctionnels doivent vérifier le parcours utilisateur (UI + API si besoin).
-- Lance l'application avant d'exécuter les tests fonctionnels.
+- **Ne mets pas** les tests end to end dans `/tests`.
+- **Sépare** clairement les tests end to end des tests d'intégration.
+- Les tests end to end doivent vérifier le parcours utilisateur (UI + API si besoin).
+- Lance l'application avant d'exécuter les tests end to end.
 
 ## 9) Liens utiles (prise en main)
 
@@ -143,4 +143,4 @@ Tu dois voir un test vert. Ensuite, crée tes vrais tests fonctionnels dans `tes
 
 ---
 
-Ce projet fournit déjà un exemple complet d'organisation et de configuration. Tu peux t'en inspirer directement pour structurer tes propres tests fonctionnels.
+Ce projet fournit déjà un exemple complet d'organisation et de configuration. Tu peux t'en inspirer directement pour structurer tes propres tests end to end (fonctionnels).

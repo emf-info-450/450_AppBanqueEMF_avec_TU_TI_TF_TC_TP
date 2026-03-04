@@ -154,7 +154,7 @@ Tu dois voir un test vert. Ensuite, crée tes vrais tests d'intégration dans `/
 ## 8) Rappels importants
 
 - **Ne mets pas** les tests d'intégration dans `/tests`.
-- **Sépare** clairement les tests d'intégration des tests fonctionnels.
+- **Sépare** clairement les tests d'intégration des tests end to end (fonctionnels).
 - Utilise un `.env.tests_integration` dédié pour ne pas impacter les données réelles.
 - Les tests d'intégration doivent être **courts**, **isolés**, et rapides à exécuter.
 

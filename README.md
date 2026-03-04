@@ -4,29 +4,33 @@ Application `Banque EMF` avec :
 
 - **TU** - tests unitaires => **CI :** ![Tests unitaires](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_unitaires.yml/badge.svg)
 - **TI** - tests d'intégration => **CI :** ![Tests intégration](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_integration.yml/badge.svg)
-- **TF** - Tests Fonctionnels => **CI :** ![Tests fonctionnels](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_fonctionnels.yml/badge.svg)
+- **TF** - Tests end to end (fonctionnels) => **CI :** ![Tests end to end (fonctionnels)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_fonctionnels.yml/badge.svg)
 - **TC** - tests de conformité => **CI :** ![Tests conformite](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_conformite.yml/badge.svg)
 - **TP** - Tests de Performance
 
-<h2>Table des matières :</h2>
+## Table des matières :
 
-- [1. Vue de l'application fournie `Banque EMF`](#1-vue-de-lapplication-fournie-banque-emf)
-- [2. Démarrage et installation](#2-démarrage-et-installation)
-- [3. Schéma de la BD](#3-schéma-de-la-bd)
-- [4. Opérations métier, API disponibles et leur documentation](#4-opérations-métier-api-disponibles-et-leur-documentation)
-  - [4.1. Opérations métier et API disponibles](#41-opérations-métier-et-api-disponibles)
-  - [4.2. Documentation Swagger des APIs](#42-documentation-swagger-des-apis)
-- [5. Automatismes GitHub de CI](#5-automatismes-github-de-ci)
-- [6. Travail à réaliser](#6-travail-à-réaliser)
+1. [Vue de l'application fournie `Banque EMF`](#1-vue-de-lapplication-fournie-banque-emf)
+1. [Démarrage et installation](#2-démarrage-et-installation)
+1. [Schéma de la BD](#3-schéma-de-la-bd)
+1. [Opérations métier, API disponibles et leur documentation](#4-opérations-métier-api-disponibles-et-leur-documentation)
+
+    4.1. [Opérations métier et API disponibles](#41-opérations-métier-et-api-disponibles)
+
+    4.2. [Documentation Swagger des APIs](#42-documentation-swagger-des-apis)
+1. [Automatismes GitHub de CI](#5-automatismes-github-de-ci)
+1. [Travail à réaliser](#6-travail-à-réaliser)
 
 ## 1. Vue de l'application fournie `Banque EMF`
 
 Un projet 100% fonctionnel `Banque EMF` vous est livré ici :
-![bank-emf.png](/res/bank-emf.png)
+![bank-emf.png](res/bank-emf.png)
 L'application est fournie avec une documentation Swagger qui est automatiquement et dynamiquement mise à jour d'après les commentaires swaggerdoc dans l'implémentation de ces APIs RESTful :
-![swagger-docs.png](/res/swagger-docs.png)
+![swagger-docs.png](res/swagger-docs.png)
 
 ## 2. Démarrage et installation
+
+[Instructions détaillées pour l'installation](README-Etape_02_Installation.md)
 
 >[!CAUTION]
 >
@@ -38,20 +42,20 @@ Pour rappel, pour démarrer cette application il vous faudra :
   Si c'est une version genre v16.20.2 qui s'affiche, lancez la commande `nvm install 22`, puis à nouveau `node -v` (ou tout simplement `nvm install node` pour la dernière version).
 - Faites ensuite un `npm ci`  ou `npm update` pour que les modules NodeJS nécessaires soient téléchargés et/ou mis à jour (seulement la première fois)
 - Lancez Docker Desktop
-- Choisissez l'un des fichiers `docker-compose` suivants selon votre scénario :
+- Choisissez l'un des fichiers `docker-compose` suivants selon votre scénario (clic droit sur le fichier puis `compose-up`):
   - `docker-compose.dev_node_local.yml` : uniquement MySQL + phpMyAdmin dans Docker, NodeJS reste lancé en local (exécution classique actuelle).
   - `docker-compose.dev_node_docker.yml` : MySQL, phpMyAdmin **et** NodeJS (frontend + backend) tournent dans Docker. Démarrez-le avec `docker compose -f docker-compose.dev_node_docker.yml up --build`.
+  - `docker-compose.tests.yml` : MySQL (avec db de test) + phpMyAdmin dans Docker, NodeJS reste lancé en local.
+- Si NodeJS doit tourner en local, lancez-le avec `npm start`
 
 > [!TIP]
 > En mode `docker`, le service Node expose le port applicatif `3000` et le port de debug `9229`. Il suffit donc d'attacher VS Code sur `localhost:9229` (configuration "Node: Attach") pour déboguer le backend, et d'utiliser comme avant la configuration Chrome du fichier `.vscode/launch.json` pour déboguer le frontend.
-
-Si NodeJS n'est pas installé ou qu'il vous manque quelque chose, [consultez ce tuto pour vous aider](/Installation.md).
 
 ## 3. Schéma de la BD
 
 La base de données actuelle est très simple :
 
-![schema-bd.png](/res/schema-bd.png)
+![schema-bd.png](res/schema-bd.png)
 
 > [!NOTE]
 >
@@ -74,13 +78,13 @@ Opérations métier **"Clients"** de la banque :
 
 Opérations métier **"Comptes"** des clients de la banque :
 
-3) **Créer** un nouveau compte IBAN ([/api/banque/compte/creer](/src/server/api/routes/banque.js))
-4) **Fermer** un compte IBAN ([/api/banque/compte/fermer](/src/server/api/routes/banque.js))
-5) **Détails et mouvements** d'un compte IBAN ([/api/banque/compte/:iban](/src/server/api/routes/banque.js))
-6) **Retrait** d'un montant d'un compte IBAN ([/api/banque/compte/retirer](/src/server/api/routes/banque.js))
-7) **Versement** d'un montant sur un compte IBAN ([/api/banque/compte/verser](/src/server/api/routes/banque.js))
-8) **Virement** d'un compte IBAN à un autre ([/api/banque/compte/virement](/src/server/api/routes/banque.js))
-9) **Lister** tous les comptes ([/api/banque/comptes](/src/server/api/routes/banque.js))
+3) **Créer** un nouveau compte IBAN ([/api/banque/compte/creer](src/server/api/routes/banque.js))
+4) **Fermer** un compte IBAN ([/api/banque/compte/fermer](src/server/api/routes/banque.js))
+5) **Détails et mouvements** d'un compte IBAN ([/api/banque/compte/:iban](src/server/api/routes/banque.js))
+6) **Retrait** d'un montant d'un compte IBAN ([/api/banque/compte/retirer](src/server/api/routes/banque.js))
+7) **Versement** d'un montant sur un compte IBAN ([/api/banque/compte/verser](src/server/api/routes/banque.js))
+8) **Virement** d'un compte IBAN à un autre ([/api/banque/compte/virement](src/server/api/routes/banque.js))
+9) **Lister** tous les comptes ([/api/banque/comptes](src/server/api/routes/banque.js))
 
 ### 4.2. Documentation Swagger des APIs
 
@@ -93,17 +97,17 @@ Cette page vous permettra aussi de directement tester ces APIs.
 Des automatismes GitHub de CI ont été ajoutés dans ce projet afin :
 
 - d'exécuter automatiquement l'ensemble des tests d'intégration lorsqu'un nouveau commit/push est fait sur la branche `main` (Voir [.github/workflows/tests_integration.yml](.github/workflows/tests_integration.yml))
-- d'exécuter automatiquement l'ensemble des tests fonctionnels lorsqu'un nouveau commit/push est fait sur la branche `main` (Voir [.github/workflows/tests_fonctionnels.yml](.github/workflows/tests_fonctionnels.yml))
+- d'exécuter automatiquement l'ensemble des tests end to end (fonctionnels) lorsqu'un nouveau commit/push est fait sur la branche `main` (Voir [.github/workflows/tests_fonctionnels.yml](.github/workflows/tests_fonctionnels.yml))
 - d'exécuter automatiquement l'ensemble des tests de conformité lorsqu'un nouveau commit/push est fait sur la branche `main` (Voir [.github/workflows/tests_conformite.yml](.github/workflows/tests_conformite.yml))
 
 ## 6. Travail à réaliser
 
-Votre mission consistera à ajouter progressivement...
+Dans les fichiers suivants, vous trouverez les marches à suivre pour ajouter les différents types de tests.
 
-- **TU** - tests unitaires (voir [TODO - Ajouter les TU.md](/TODO%20-%20Ajouter%20les%20TU.md))
-- **TI** - tests d'intégration (voir [TODO - Ajouter les TI.md](/TODO%20-%20Ajouter%20les%20TI.md))
-- **TF** - Tests Fonctionnels (voir [TODO - Ajouter les TF.md](/TODO%20-%20Ajouter%20les%20TF.md))
-- **TC** - tests de conformité (voir [TODO - Ajouter les TC.md](/TODO%20-%20Ajouter%20les%20TC.md))
-- **TP** - Tests de Performance (voir [TODO - Ajouter les TP.md](/TODO%20-%20Ajouter%20les%20TP.md))
+- **TU** - tests unitaires (voir [TODO - Ajouter les TU.md](TODO%20-%20Ajouter%20les%20TU.md))
+- **TI** - tests d'intégration (voir [TODO - Ajouter les TI.md](TODO%20-%20Ajouter%20les%20TI.md))
+- **TF** - Tests end to end (fonctionnels) (voir [TODO - Ajouter les TF.md](TODO%20-%20Ajouter%20les%20TF.md))
+- **TC** - tests de conformité (voir [TODO - Ajouter les TC.md](TODO%20-%20Ajouter%20les%20TC.md))
+- **TP** - Tests de Performance (voir [TODO - Ajouter les TP.md](TODO%20-%20Ajouter%20les%20TP.md))
 
-...à votre application/projet afin de la rendre **la plus robuste et professionnelle possible**.
+Ceci afin de rendre votre application/projet **la plus robuste et professionnelle possible**.

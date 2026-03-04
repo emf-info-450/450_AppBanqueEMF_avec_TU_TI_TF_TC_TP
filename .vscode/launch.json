@@ -116,7 +116,7 @@
             "cwd": "${workspaceFolder}"
         },
         {
-            "name": "Tests fonctionnels => Cypress en mode interactif",
+            "name": "Tests end to end (fonctionnels) => Cypress en mode interactif",
             "type": "node-terminal",
             "request": "launch",
             "command": "npm run tf:ui",
@@ -126,7 +126,7 @@
             }
         },
         {
-            "name": "Tests fonctionnels => Cypress en mode console",
+            "name": "Tests end to end (fonctionnels) => Cypress en mode console",
             "type": "node-terminal",
             "request": "launch",
             "command": "npm run tf:console",
