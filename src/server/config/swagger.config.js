@@ -34,5 +34,6 @@ export default {
     ],
     apis: [
         `${swaggerMyJSFilesToScanPathPrefix}/server/api/controllers/banque/*.js`,
+        `${swaggerMyJSFilesToScanPathPrefix}/server/api/controllers/version/*.js`,
     ],
 };

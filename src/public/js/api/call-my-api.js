@@ -68,3 +68,10 @@ export function webservice_request_transferer_montant(iban_source, iban_destinat
         { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ iban_source, iban_destination, montant }) },
         fnSuccessfull, fnUnsuccessfull, fnError);
 }
+
+export function webservice_request_version_application(fnSuccessfull, fnUnsuccessfull, fnError) {
+    genericWebserviceCall(
+        `${myNodeJS_API_URL_BASE}/version`,
+        { method: 'GET', headers: { 'Content-Type': 'application/json' } },
+        fnSuccessfull, fnUnsuccessfull, fnError);
+}

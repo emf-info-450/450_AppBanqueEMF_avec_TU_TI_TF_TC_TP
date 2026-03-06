@@ -7,7 +7,8 @@ import {
     webservice_request_creer_nouveau_compte,
     webservice_request_liste_des_clients,
     webservice_request_fermer_compte,
-    webservice_request_transferer_montant
+    webservice_request_transferer_montant,
+    webservice_request_version_application
 } from '../api/call-my-api.js';
 
 import { formaterNomClient } from '../util/utils.js';
@@ -18,7 +19,6 @@ initializeApplication();
 
 // Garde en mémoire le dernier compte dont on a affiché les opérations
 let dernierIbanSelectionne = null;
-const VERSION_APPLICATION = 'v1.0.2';
 
 function initializeApplication() {
 
@@ -42,13 +42,6 @@ function initializeApplication() {
     actionRefreshComptes();
     actionRefreshListeClients();
     afficheVersionApplication();
-}
-
-function afficheVersionApplication() {
-    const zoneVersion = document.getElementById('appVersion');
-    if (zoneVersion) {
-        zoneVersion.textContent = VERSION_APPLICATION;
-    }
 }
 
 function actionCreerClient() {
@@ -242,4 +235,17 @@ export function actionOperationsSurCompte(iban) {
         // Scroller la vue pour que cette partie soit visible
         document.getElementById('idDivZoneApresOperationsSurCompte').scrollIntoView({ behavior: 'smooth' });
     });
+}
+
+function afficheVersionApplication() {
+    const zoneVersion = document.getElementById('appVersion');
+    if (!zoneVersion) {
+        return;
+    }
+
+    webservice_request_version_application(
+        (reponse) => { zoneVersion.textContent = `v${reponse.version}`; },
+        () => { zoneVersion.textContent = 'version indisponible'; },
+        () => { zoneVersion.textContent = 'version indisponible'; }
+    );
 }
