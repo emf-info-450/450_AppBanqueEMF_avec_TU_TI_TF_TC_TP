@@ -18,6 +18,7 @@ initializeApplication();
 
 // Garde en mémoire le dernier compte dont on a affiché les opérations
 let dernierIbanSelectionne = null;
+const VERSION_APPLICATION = 'v1.0.2';
 
 function initializeApplication() {
 
@@ -40,6 +41,14 @@ function initializeApplication() {
     // Charger les listes dès l'ouverture/refresh de la page
     actionRefreshComptes();
     actionRefreshListeClients();
+    afficheVersionApplication();
+}
+
+function afficheVersionApplication() {
+    const zoneVersion = document.getElementById('appVersion');
+    if (zoneVersion) {
+        zoneVersion.textContent = VERSION_APPLICATION;
+    }
 }
 
 function actionCreerClient() {
