@@ -1,6 +1,6 @@
 {
     "name": "450-appbanque-avec-tu-ti-tf-tc-tp",
-    "version": "1.0.3",
+    "version": "1.0.5",
     "description": "Projet NodeJS pour l'application Banque EMF / Module 450",
     "keywords": [
         "node.js",
