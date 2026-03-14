@@ -10,7 +10,7 @@ describe('POST /api/banque/compte/verser', () => {
         vi.restoreAllMocks();
     });
 
-    it('retourne 406 si l’iban est manquant', async () => {
+    it('API-COMPTE-VERSER-01 : retourne 406 si l’iban est manquant', async () => {
         const response = await request(app).post(BASE_URL).send({ montant: 40 });
 
         expect(response.status).toBe(406);
@@ -18,7 +18,7 @@ describe('POST /api/banque/compte/verser', () => {
         expect(response.body.message).toContain('iban');
     });
 
-    it('retourne 406 si le montant est invalide', async () => {
+    it('API-COMPTE-VERSER-02 : retourne 406 si le montant est invalide', async () => {
         const response = await request(app)
             .post(BASE_URL)
             .send({ iban: 'INVALID', montant: -20 });
@@ -28,7 +28,7 @@ describe('POST /api/banque/compte/verser', () => {
         expect(response.body.message).toContain('montant');
     });
 
-    it('verse le montant demandé et enregistre un mouvement', async () => {
+    it('API-COMPTE-VERSER-03 : verse le montant demandé et enregistre un mouvement', async () => {
         const iban = generateUniqueIban('CHVERSE');
 
         const creation = await request(app)
@@ -51,7 +51,7 @@ describe('POST /api/banque/compte/verser', () => {
         expect(mouvements.some((mouvement) => mouvement.quoi === 'Versement en liquide' && Number(mouvement.montant) === 80)).toBe(true);
     });
 
-    it('renvoie 500 si le compte est introuvable', async () => {
+    it('API-COMPTE-VERSER-04 : renvoie 500 si le compte est introuvable', async () => {
         const response = await request(app)
             .post(BASE_URL)
             .send({ iban: generateUniqueIban('CHUNKNOWN'), montant: 50 });

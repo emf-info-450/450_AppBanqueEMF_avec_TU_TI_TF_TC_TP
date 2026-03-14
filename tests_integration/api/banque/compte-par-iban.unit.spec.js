@@ -23,7 +23,7 @@ describe('compte-par-iban controller (unit)', () => {
         vi.clearAllMocks();
     });
 
-    it('retourne 400 quand l’iban est manquant', async () => {
+    it('UNIT-COMPTE-PAR-IBAN-01 : retourne 400 quand l’iban est manquant', async () => {
         const req = { params: {} };
         const res = createResponse();
 
@@ -34,7 +34,7 @@ describe('compte-par-iban controller (unit)', () => {
         expect(executeMock).not.toHaveBeenCalled();
     });
 
-    it('retourne 200 quand les données sont trouvées', async () => {
+    it('UNIT-COMPTE-PAR-IBAN-02 : retourne 200 quand les données sont trouvées', async () => {
         executeMock
             .mockResolvedValueOnce([[{
                 pk_compte: 1,
@@ -61,7 +61,7 @@ describe('compte-par-iban controller (unit)', () => {
         }));
     });
 
-    it('retourne 500 lorsqu’une requête échoue', async () => {
+    it('UNIT-COMPTE-PAR-IBAN-03 : retourne 500 lorsqu’une requête échoue', async () => {
         executeMock.mockRejectedValueOnce(new Error('db failure'));
 
         const req = { params: { iban: 'CHTEST' } };

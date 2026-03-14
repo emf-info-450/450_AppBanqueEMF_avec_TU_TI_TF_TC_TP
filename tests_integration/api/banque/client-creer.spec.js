@@ -11,7 +11,7 @@ describe('POST /api/banque/client/creer', () => {
         vi.restoreAllMocks();
     });
 
-    it('retourne 406 si le nom est manquant', async () => {
+    it('API-CLIENT-CREER-01 : retourne 406 si le nom est manquant', async () => {
         const response = await request(app)
             .post(BASE_URL)
             .send({ prenom: 'Jean' });
@@ -21,7 +21,7 @@ describe('POST /api/banque/client/creer', () => {
         expect(response.body.message).toContain('nom');
     });
 
-    it('retourne 406 si le prénom est manquant', async () => {
+    it('API-CLIENT-CREER-02 : retourne 406 si le prénom est manquant', async () => {
         const response = await request(app)
             .post(BASE_URL)
             .send({ nom: 'Dupont' });
@@ -31,7 +31,7 @@ describe('POST /api/banque/client/creer', () => {
         expect(response.body.message).toContain('prenom');
     });
 
-    it('crée un nouveau client et retourne 200', async () => {
+    it('API-CLIENT-CREER-03 : crée un nouveau client et retourne 200', async () => {
         const uniqueSuffix = crypto.randomBytes(6).toString('hex').toUpperCase();
         const nom = `TestNom-${uniqueSuffix}`;
         const prenom = `TestPrenom-${uniqueSuffix}`;
@@ -52,7 +52,7 @@ describe('POST /api/banque/client/creer', () => {
         expect(rows[0]).toMatchObject({ nom, prenom });
     });
 
-    it('renvoie 500 lorsque la création du client échoue', async () => {
+    it('API-CLIENT-CREER-04 : renvoie 500 lorsque la création du client échoue', async () => {
         const querySpy = vi.spyOn(mysql_pool, 'query').mockRejectedValueOnce(new Error('insert failed'));
 
         const response = await request(app)

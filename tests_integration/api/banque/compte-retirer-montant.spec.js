@@ -10,7 +10,7 @@ describe('POST /api/banque/compte/retirer', () => {
         vi.restoreAllMocks();
     });
 
-    it('retourne 406 si l’iban est manquant', async () => {
+    it('API-COMPTE-RETIRER-01 : retourne 406 si l’iban est manquant', async () => {
         const response = await request(app).post(BASE_URL).send({ montant: 50 });
 
         expect(response.status).toBe(406);
@@ -18,7 +18,7 @@ describe('POST /api/banque/compte/retirer', () => {
         expect(response.body.message).toContain('iban');
     });
 
-    it('retourne 406 si le montant est invalide', async () => {
+    it('API-COMPTE-RETIRER-02 : retourne 406 si le montant est invalide', async () => {
         const response = await request(app)
             .post(BASE_URL)
             .send({ iban: 'INVALID', montant: -10 });
@@ -28,7 +28,7 @@ describe('POST /api/banque/compte/retirer', () => {
         expect(response.body.message).toContain('montant');
     });
 
-    it('retire le montant demandé et enregistre un mouvement', async () => {
+    it('API-COMPTE-RETIRER-03 : retire le montant demandé et enregistre un mouvement', async () => {
         const iban = generateUniqueIban('CHRETRAIT');
 
         const creation = await request(app)
@@ -53,7 +53,7 @@ describe('POST /api/banque/compte/retirer', () => {
         expect(mouvements.some((mouvement) => mouvement.quoi === 'Retrait en liquide' && Number(mouvement.montant) === 30)).toBe(true);
     });
 
-    it('renvoie 500 si le compte est introuvable', async () => {
+    it('API-COMPTE-RETIRER-04 : renvoie 500 si le compte est introuvable', async () => {
         const response = await request(app)
             .post(BASE_URL)
             .send({ iban: generateUniqueIban('CHUNKNOWN'), montant: 50 });

@@ -10,7 +10,7 @@ describe('DELETE /api/banque/compte/fermer', () => {
         vi.restoreAllMocks();
     });
 
-    it('retourne 400 si l’iban est manquant', async () => {
+    it('API-COMPTE-FERMER-01 : retourne 400 si l’iban est manquant', async () => {
         const response = await request(app).delete(BASE_URL).send({});
 
         expect(response.status).toBe(400);
@@ -18,7 +18,7 @@ describe('DELETE /api/banque/compte/fermer', () => {
         expect(response.body.message).toContain('iban');
     });
 
-    it('ferme un compte existant et renvoie 200', async () => {
+    it('API-COMPTE-FERMER-02 : ferme un compte existant et renvoie 200', async () => {
         const iban = generateUniqueIban('CHFERME');
 
         const creation = await request(app)
@@ -43,7 +43,7 @@ describe('DELETE /api/banque/compte/fermer', () => {
         expect(mouvements.some((mouvement) => mouvement.quoi === 'Fermeture du compte')).toBe(true);
     });
 
-    it('renvoie 500 lorsque le compte est introuvable', async () => {
+    it('API-COMPTE-FERMER-03 : renvoie 500 lorsque le compte est introuvable', async () => {
         const response = await request(app)
             .delete(BASE_URL)
             .send({ iban: generateUniqueIban('CHINEX') });

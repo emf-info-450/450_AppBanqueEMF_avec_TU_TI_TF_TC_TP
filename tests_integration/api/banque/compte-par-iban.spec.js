@@ -9,7 +9,7 @@ describe('GET /api/banque/compte/:iban', () => {
         vi.restoreAllMocks();
     });
 
-    it('retourne le détail d’un compte existant', async () => {
+    it('API-COMPTE-DETAIL-01 : retourne le détail d’un compte existant', async () => {
         const iban = generateUniqueIban('CHDETAIL');
 
         const creation = await request(app)
@@ -33,7 +33,7 @@ describe('GET /api/banque/compte/:iban', () => {
         expect(Array.isArray(response.body.mouvements)).toBe(true);
     });
 
-    it('renvoie 500 lorsque la base renvoie une erreur', async () => {
+    it('API-COMPTE-DETAIL-02 : renvoie 500 lorsque la base renvoie une erreur', async () => {
         const executeSpy = vi.spyOn(mysql_pool, 'execute').mockRejectedValueOnce(new Error('db error'));
 
         const response = await request(app).get('/api/banque/compte/IBAN_INEXISTANT');

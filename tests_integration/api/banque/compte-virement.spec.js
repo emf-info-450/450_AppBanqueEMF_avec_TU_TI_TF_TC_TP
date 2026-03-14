@@ -11,7 +11,7 @@ describe('POST /api/banque/compte/virement', () => {
         vi.restoreAllMocks();
     });
 
-    it('retourne 406 si l’iban source est manquant', async () => {
+    it('API-COMPTE-VIREMENT-01 : retourne 406 si l’iban source est manquant', async () => {
         const response = await request(app)
             .post(BASE_URL)
             .send({ iban_destination: 'CHDEST', montant: 10 });
@@ -21,7 +21,7 @@ describe('POST /api/banque/compte/virement', () => {
         expect(response.body.message).toContain('iban source');
     });
 
-    it('retourne 406 si l’iban destination est manquant', async () => {
+    it('API-COMPTE-VIREMENT-02 : retourne 406 si l’iban destination est manquant', async () => {
         const response = await request(app)
             .post(BASE_URL)
             .send({ iban_source: 'CHSRC', montant: 10 });
@@ -31,7 +31,7 @@ describe('POST /api/banque/compte/virement', () => {
         expect(response.body.message).toContain('iban destination');
     });
 
-    it('retourne 406 si les ibans sont identiques', async () => {
+    it('API-COMPTE-VIREMENT-03 : retourne 406 si les ibans sont identiques', async () => {
         const response = await request(app)
             .post(BASE_URL)
             .send({ iban_source: 'CHSAME', iban_destination: 'CHSAME', montant: 10 });
@@ -41,7 +41,7 @@ describe('POST /api/banque/compte/virement', () => {
         expect(response.body.message).toContain('différents');
     });
 
-    it('retourne 406 si le montant est invalide', async () => {
+    it('API-COMPTE-VIREMENT-04 : retourne 406 si le montant est invalide', async () => {
         const response = await request(app)
             .post(BASE_URL)
             .send({ iban_source: 'CHSRC', iban_destination: 'CHDEST', montant: -5 });
@@ -51,7 +51,7 @@ describe('POST /api/banque/compte/virement', () => {
         expect(response.body.message).toContain('montant');
     });
 
-    it('effectue un virement entre deux comptes', async () => {
+    it('API-COMPTE-VIREMENT-05 : effectue un virement entre deux comptes', async () => {
         const ibanSource = generateUniqueIban('CHVRSRC');
         const ibanDestination = generateUniqueIban('CHVRDST');
 
@@ -86,7 +86,7 @@ describe('POST /api/banque/compte/virement', () => {
         expect(mouvementsSource.some((mouvement) => mouvement.quoi === 'Virement' && Number(mouvement.montant) === 60)).toBe(true);
     });
 
-    it('renvoie 500 si un des comptes est introuvable', async () => {
+    it('API-COMPTE-VIREMENT-06 : renvoie 500 si un des comptes est introuvable', async () => {
         const ibanSource = generateUniqueIban('CHVRSRC');
 
         const creationSource = await request(app)

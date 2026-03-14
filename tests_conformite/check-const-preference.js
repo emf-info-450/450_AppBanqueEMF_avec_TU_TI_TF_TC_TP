@@ -75,11 +75,11 @@ async function main() {
     }
 
     if (!results.length) {
-        console.log('✅  Aucun `let` ou `var` détecté sous ./src.');
+        console.log('C-01 : ✅  Aucun `let` ou `var` détecté sous ./src.');
         return;
     }
 
-    console.log(`⚠️  ${results.length} occurrence(s) de \`let\`/ \`var\` détectées sous ./src :`);
+    console.log(`C-01 : ⚠️  ${results.length} occurrence(s) de \`let\`/ \`var\` détectées sous ./src :`);
 
     for (const warning of results) {
         console.log(

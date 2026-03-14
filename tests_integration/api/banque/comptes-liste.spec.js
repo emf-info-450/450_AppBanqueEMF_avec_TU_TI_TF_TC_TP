@@ -13,7 +13,7 @@ describe('GET /api/banque/comptes', () => {
         vi.restoreAllMocks();
     });
 
-    it('retourne la liste des comptes avec un statut 200', async () => {
+    it('API-COMPTE-LISTE-01 : retourne la liste des comptes avec un statut 200', async () => {
         const response = await request(app).get('/api/banque/comptes');
 
         expect(response.status).toBe(200);
@@ -24,7 +24,7 @@ describe('GET /api/banque/comptes', () => {
         });
     });
 
-    it('renvoie une erreur 500 lorsque la lecture en base échoue (simulation d\'un échec grâce aux mocks)', async () => {
+    it('API-COMPTE-LISTE-02 : renvoie une erreur 500 lorsque la lecture en base échoue (simulation d\'un échec grâce aux mocks)', async () => {
         const executeSpy = vi.spyOn(mysql_pool, 'execute').mockImplementationOnce(async () => {
             const connection = await mysql_pool.getConnection();
             try {

@@ -10,7 +10,7 @@ describe('GET /api/banque/clients', () => {
         vi.restoreAllMocks();
     });
 
-    it('retourne la liste des clients avec un statut 200', async () => {
+    it('API-CLIENT-LISTE-01 : retourne la liste des clients avec un statut 200', async () => {
         const response = await request(app).get(BASE_URL);
 
         expect(response.status).toBe(200);
@@ -21,7 +21,7 @@ describe('GET /api/banque/clients', () => {
         });
     });
 
-    it('renvoie une erreur 500 lorsque la lecture en base échoue', async () => {
+    it('API-CLIENT-LISTE-02 : renvoie une erreur 500 lorsque la lecture en base échoue', async () => {
         const executeSpy = vi.spyOn(mysql_pool, 'execute').mockRejectedValueOnce(new Error('db down'));
 
         const response = await request(app).get(BASE_URL);

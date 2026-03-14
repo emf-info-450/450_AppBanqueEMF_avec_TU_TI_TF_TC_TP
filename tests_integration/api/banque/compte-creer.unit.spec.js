@@ -37,7 +37,7 @@ describe('compteCreer controller (unit)', () => {
         getConnectionMock.mockClear();
     });
 
-    it('valide la présence des paramètres requis', async () => {
+    it('UNIT-COMPTE-CREER-01 : valide la présence des paramètres requis', async () => {
         const req = { body: { pk_client: null, iban: null } };
         const res = createResponse();
 
@@ -48,7 +48,7 @@ describe('compteCreer controller (unit)', () => {
         expect(getConnectionMock).not.toHaveBeenCalled();
     });
 
-    it('insère un compte puis confirme la création', async () => {
+    it('UNIT-COMPTE-CREER-02 : insère un compte puis confirme la création', async () => {
         mockConnection.query
             .mockResolvedValueOnce([{ affectedRows: 1, insertId: 987 }])
             .mockResolvedValueOnce([{ affectedRows: 1 }]);
@@ -70,7 +70,7 @@ describe('compteCreer controller (unit)', () => {
         }));
     });
 
-    it('déclenche un rollback si une écriture échoue', async () => {
+    it('UNIT-COMPTE-CREER-03 : déclenche un rollback si une écriture échoue', async () => {
         mockConnection.query
             .mockResolvedValueOnce([{ affectedRows: 1, insertId: 999 }])
             .mockRejectedValueOnce(new Error('insert mouvement'));

@@ -3,21 +3,21 @@ import { formaterNomClient } from '../src/public/js/util/utils.js';
 describe('formaterNomClient', () => {
 
 
-    it('formate correctement un prenom et un nom standard', () => {
+    it('UNIT-UTIL-01 : formate correctement un prenom et un nom standard', () => {
         expect(formaterNomClient('john', 'wick')).toBe('John WICK');
     });
 
-    it('ignore les espaces inutiles et applique la casse attendue', () => {
+    it('UNIT-UTIL-02 : ignore les espaces inutiles et applique la casse attendue', () => {
         expect(formaterNomClient('  aLICE  ', '  duPONT ')).toBe('Alice DUPONT');
     });
 
-    it('retourne null si le prenom ou le nom ne sont pas des string', () => {
+    it('UNIT-UTIL-03 : retourne null si le prenom ou le nom ne sont pas des string', () => {
         expect(formaterNomClient(null, 'wick')).toBeNull();
         expect(formaterNomClient('john', undefined)).toBeNull();
         expect(formaterNomClient(123, 'wick')).toBeNull();
     });
 
-    it('retourne null si le prenom ou le nom est vide apres trim', () => {
+    it('UNIT-UTIL-04 : retourne null si le prenom ou le nom est vide apres trim', () => {
         expect(formaterNomClient('   ', 'wick')).toBeNull();
         expect(formaterNomClient('john', '   ')).toBeNull();
     });
@@ -130,7 +130,7 @@ describe('formaterNomClient', () => {
 
     */
 
-    it('Tests unitaires plus complets poussés...', () => {
+    it('UNIT-UTIL-05 : Tests unitaires plus complets poussés...', () => {
 
         const callWithAllPossibleWrongParms = [
             null,

@@ -17,7 +17,7 @@ describe('POST /api/banque/compte/creer', () => {
         vi.restoreAllMocks();
     });
 
-    it('retourne 406 si pk_client est manquant', async () => {
+    it('API-COMPTE-CREER-01 : retourne 406 si pk_client est manquant', async () => {
         const response = await request(app)
             .post(BASE_URL)
             .send({ iban: 'CH00_TEST_MISSING_CLIENT' });
@@ -27,7 +27,7 @@ describe('POST /api/banque/compte/creer', () => {
         expect(response.body.message).toContain('pk_client');
     });
 
-    it('retourne 406 si iban est manquant', async () => {
+    it('API-COMPTE-CREER-02 : retourne 406 si iban est manquant', async () => {
         const response = await request(app)
             .post(BASE_URL)
             .send({ pk_client: 1 });
@@ -37,7 +37,7 @@ describe('POST /api/banque/compte/creer', () => {
         expect(response.body.message).toContain('iban');
     });
 
-    it('crée un nouveau compte de nom aléatoire et retourne 200', async () => {
+    it('API-COMPTE-CREER-03 : crée un nouveau compte de nom aléatoire et retourne 200', async () => {
         const uniqueIban = generateUniqueIban('CHTEST');
 
         const response = await request(app)
@@ -58,7 +58,7 @@ describe('POST /api/banque/compte/creer', () => {
         expect(rows).toHaveLength(1);
     });
 
-    it('renvoie 500 lorsque la création en base échoue (simulation d\'un échec grâce aux mocks)', async () => {
+    it('API-COMPTE-CREER-04 : renvoie 500 lorsque la création en base échoue (simulation d\'un échec grâce aux mocks)', async () => {
         const originalGetConnection = mysql_pool.getConnection.bind(mysql_pool);
         let connection;
 

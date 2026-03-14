@@ -8,7 +8,7 @@ describe('Tests end to end (fonctionnels) de l\'application BanqueEMF', () => {
     //
     // Juste pour montrer qu'on peut aussi s'intéresser aux performances avec cypress
     //
-    it('Refresh des comptes en < 800 ms (critère UI)', () => {
+    it('UI-PERF-01 : Refresh des comptes en < 800 ms (critère UI)', () => {
 
         // Vérifier la performance visuelle du refresh de tous les comptes clients en < 800[ms]...
         cy.log('🟦 Vérifier la performance visuelle du refresh de tous les comptes clients en < 800[ms]...');

@@ -9,7 +9,7 @@ describe('Tests end to end (fonctionnels) de l\'application BanqueEMF', () => {
     // Première batterie de tests, suite au chargement de la page
     // Vérifier qu'il y a bien les pièces principales du puzzle de la page...
     //
-    it('Vérification du contenu initial de la page', () => {
+    it('UI-01 : Vérification du contenu initial de la page', () => {
 
         // Vérifie la présence du logo EMF et sa structure...
         cy.log('🟦 Vérifie la présence du logo EMF et sa structure...');
@@ -37,7 +37,7 @@ describe('Tests end to end (fonctionnels) de l\'application BanqueEMF', () => {
     //
     // Test du chargement des comptes clients avec le bouton "Refresh"
     //
-    it('Test du chargement des comptes clients avec le bouton "Refresh"', () => {
+    it('UI-02 : Test du chargement des comptes clients avec le bouton "Refresh"', () => {
 
         // Presser le bouton refresh et attendre le chargement des comptes clients...
         cy.log('🟦 Presser le bouton refresh et attendre le chargement des comptes clients...');
@@ -55,7 +55,7 @@ describe('Tests end to end (fonctionnels) de l\'application BanqueEMF', () => {
     //
     // Test de creation d'un nouveau compte client
     //
-    it('Test de creation d\'un nouveau compte client', () => {
+    it('UI-03 :Test de creation d\'un nouveau compte client', () => {
 
         // Saisir le texte de notre nouveau client
         cy.log('🟦 Saisir le texte de notre nouveau client...')

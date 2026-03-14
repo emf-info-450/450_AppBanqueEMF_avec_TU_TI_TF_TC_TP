@@ -6,7 +6,8 @@ _Protocole de test selon le concept de test préétabli. Ce protocole daté cont
 
 Ce protocole de tests est établi selon le concept de test [xxx].
 
-**Date**: jj/mm/aaaa
+**Date**: jj/mm/aaaa  
+**Testeur**: Prénom NOM
 
 ## 2. Tests effectués
 
@@ -15,6 +16,12 @@ Ce protocole de tests est établi selon le concept de test [xxx].
 #### 2.1.1 Tests unitaires
 
 Liste des tests et résultats avec classification des défauts détectés.
+
+| ID | Etat | Commentaires |
+|---|---|---|
+| [XYZ-01]() |  :red_circle: échoué| Défaut critique (4), l'échec de l'enregistrement dans la DB rend l'application inutilisable |
+| [XYZ-02]() | :warning: Warning | Défaut léger (2), conventions de nommage à corriger |
+| [XYZ-03]() | :white_check_mark: réussi|  |
 
 #### 2.1.2 Tests d’intégration
 
