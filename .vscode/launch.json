@@ -41,7 +41,7 @@
             "webRoot": "${workspaceFolder}/src/public"
         },
         {
-            "name": "tests unitaires => Jest en mode interactif (npm run tu:ui)",
+            "name": "Tests unitaires => Jest en mode interactif (npm run tu:ui)",
             "type": "node-terminal",
             "request": "launch",
             "command": "npm run tu:ui",
@@ -51,7 +51,7 @@
             }
         },
         {
-            "name": "tests unitaires => Jest en mode console (npm run tu:console)",
+            "name": "Tests unitaires => Jest en mode console (npm run tu:console)",
             "type": "node-terminal",
             "request": "launch",
             "command": "npm run tu:console",
@@ -61,7 +61,7 @@
             }
         },
         {
-            "name": "tests d'intégration => Vitest en mode UI (npm run ti:ui)",
+            "name": "Tests d'intégration => Vitest en mode UI (npm run ti:ui)",
             "type": "node-terminal",
             "request": "launch",
             "command": "npm run ti:ui",
@@ -71,7 +71,7 @@
             }
         },
         {
-            "name": "tests d'intégration => Vitest en mode console (npm run tu)",
+            "name": "Tests d'intégration => Vitest en mode console (npm run tu)",
             "type": "node-terminal",
             "request": "launch",
             "command": "npm run ti:console",
@@ -81,7 +81,7 @@
             }
         },
         {
-            "name": "tests d'intégration => Vitest (debug complet)",
+            "name": "Tests d'intégration => Vitest (debug complet)",
             "type": "node",
             "request": "launch",
             "program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
@@ -99,7 +99,7 @@
             "autoAttachChildProcesses": true
         },
         {
-            "name": "tests d'intégration => Vitest avec reporter junit pour CI (npm run ti:junit-report)",
+            "name": "Tests d'intégration => Vitest avec reporter junit pour CI (npm run ti:junit-report)",
             "type": "node-terminal",
             "request": "launch",
             "command": "npm run ti:junit-report",
@@ -109,7 +109,7 @@
             }
         },
         {
-            "name": "tests d'intégration => Afficher rapport junit via serveur web statique (npm run ti:junit-report:show)",
+            "name": "Tests d'intégration => Afficher rapport junit via serveur web statique (npm run ti:junit-report:show)",
             "type": "node-terminal",
             "request": "launch",
             "command": "npm run ti:junit-report:show",
