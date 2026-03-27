@@ -51,10 +51,10 @@
             }
         },
         {
-            "name": "tests unitaires => Jest en mode console (npm run tu)",
+            "name": "tests unitaires => Jest en mode console (npm run tu:console)",
             "type": "node-terminal",
             "request": "launch",
-            "command": "npm run tu",
+            "command": "npm run tu:console",
             "cwd": "${workspaceFolder}",
             "env": {
                 "NODE_ENV": "test"

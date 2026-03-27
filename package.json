@@ -26,9 +26,9 @@
     },
     "scripts": {
         "start": "node ./src/server.js",
-        "tu": "NODE_OPTIONS=--experimental-vm-modules jest",
-        "tu:console": "NODE_OPTIONS=--experimental-vm-modules jest",
-        "tu:ui": "NODE_OPTIONS=--experimental-vm-modules jest --watch",
+        "tu": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+        "tu:console": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+        "tu:ui": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch",
         "ti": "vitest",
         "ti:console": "vitest --watch",
         "ti:ui": "npx vitest --ui",
