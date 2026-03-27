@@ -150,10 +150,17 @@
             "cwd": "${workspaceFolder}",
         },
         {
-            "name": "Tests de performance => Lancer k6",
+            "name": "Tests de performance => Lancer k6 (console)",
             "type": "node-terminal",
             "request": "launch",
             "command": "npm run tp:perf",
+            "cwd": "${workspaceFolder}",
+        },
+        {
+            "name": "Tests de performance => Lancer k6 (dashboard)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run tp:perf:dashboard",
             "cwd": "${workspaceFolder}",
         },
     ]

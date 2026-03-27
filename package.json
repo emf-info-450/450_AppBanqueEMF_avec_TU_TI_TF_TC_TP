@@ -41,7 +41,8 @@
         "tc:eslint": "eslint . --config tests_conformite/eslint.config.js",
         "tc:autre": "node ./tests_conformite/check-const-preference.js",
         "tp": "k6 run tests_performance/k6-load.js",
-        "tp:perf": "k6 run tests_performance/k6-load.js"
+        "tp:perf": "k6 run tests_performance/k6-load.js",
+        "tp:perf:dashboard": "cross-env K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_OPEN=true K6_WEB_DASHBOARD_EXPORT=tests_performance/k6-report.html k6 run tests_performance/k6-load.js"
     },
     "dependencies": {
         "@types/uuid": "^11.0.0",
@@ -63,6 +64,7 @@
         "body-parser": "^2.2.2",
         "compression": "^1.8.1",
         "cors": "^2.8.6",
+        "cross-env": "^10.1.0",
         "cypress": "^15.13.0",
         "dotenv": "^17.3.1",
         "eslint": "^10.1.0",
