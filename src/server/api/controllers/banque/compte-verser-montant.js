@@ -66,7 +66,7 @@ export default async (req, res) => {
     } finally {
         dbConnexion.release(); // Très important !
     }
-}
+};
 
 /**
  * @swagger

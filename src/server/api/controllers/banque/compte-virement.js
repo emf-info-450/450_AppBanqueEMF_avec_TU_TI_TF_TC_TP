@@ -1,6 +1,4 @@
 import { mysql_pool } from '../../../loaders/mysqldb.js';
-import { setTimeout } from "timers/promises";
-import { v4 as uuidv4 } from 'uuid';
 
 export default async (req, res) => {
 
@@ -14,6 +12,7 @@ export default async (req, res) => {
             message: "L'opération a échoué ! L'iban source fourni n'est pas valable"
         });
     }
+
     // Vérifier le paramètre iban_destination
     if (!iban_destination || (typeof iban_destination !== 'string')) {
         return res.status(406).json({
@@ -36,9 +35,6 @@ export default async (req, res) => {
             message: "L'opération a échoué ! Le montant doit être fourni et doit être positif !"
         });
     }
-
-    // Pour distinguer entre les appels de multiples clients sur la console
-    const uuidUnique = uuidv4();
 
     // Obtenir une connection du pool et toujours utiliser celle-là !!!
     const dbConnexion = await mysql_pool.getConnection();
