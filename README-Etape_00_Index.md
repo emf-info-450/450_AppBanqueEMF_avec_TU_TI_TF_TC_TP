@@ -40,7 +40,7 @@ Cette activité est prévue en plusieurs parties :
 ## Warning
 
 > [!IMPORTANT]
-> Ce travail personnel d'investigation est ABSOLUTMENT INDISPENSABLE !
+> Ce travail personnel d'investigation est ABSOLUMENT INDISPENSABLE !
 > En effet, **l'étape de mise en commun qui suivra ne servira strictement à rien si vous n'avez pas fait ce travail personnel au préalable !**
 >
 > Prenez ce travail personnel **TRÈS AU SERIEUX** car il est **ABSOLUMENT INDISPENSABLE** pour vous permettre de vous lancer ensuite dans votre projet personnel !
