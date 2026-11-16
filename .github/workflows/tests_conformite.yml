@@ -1,4 +1,4 @@
-name: Tests de conformite avec ESLint
+name: TC - ESLint
 
 on:
     push:

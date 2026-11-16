@@ -1,4 +1,4 @@
-name: Tests unitaires avec Jest
+name: TU - Jest
 
 on:
     push:

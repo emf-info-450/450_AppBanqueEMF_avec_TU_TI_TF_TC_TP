@@ -3,10 +3,10 @@ name: Tag + release GitHub auto si TU+TI+TF+TC sont OK
 on:
     workflow_run:
         workflows:
-            - Tests unitaires avec Jest
-            - Tests d'intégration avec vitest
-            - Tests end to end (fonctionnels) avec Cypress
-            - Tests de conformite avec ESLint
+            - TU - Jest
+            - TI - vitest
+            - TF - Cypress
+            - TC - ESLint
         types:
             - completed
 
@@ -30,10 +30,10 @@ jobs:
               with:
                   script: |
                       const required = [
-                        'Tests unitaires avec Jest',
-                        "Tests d'intégration avec vitest",
-                        'Tests end to end (fonctionnels) avec Cypress',
-                        'Tests de conformite avec ESLint'
+                        'TU - Jest',
+                        'TI - vitest',
+                        'TF - Cypress',
+                        'TC - ESLint'
                       ];
 
                       const headSha = context.payload.workflow_run.head_sha;

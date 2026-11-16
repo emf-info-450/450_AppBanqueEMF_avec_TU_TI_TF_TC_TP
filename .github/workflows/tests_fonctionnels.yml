@@ -1,4 +1,4 @@
-name: Tests end to end (fonctionnels) avec Cypress
+name: TF - Cypress
 
 on:
     push:

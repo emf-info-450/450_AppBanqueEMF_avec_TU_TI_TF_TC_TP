@@ -4,11 +4,13 @@
 
 | Type | Description | Badge CI |
 | :---: | :--- | :--- |
-| **TU** | Tests Unitaires | ![Tests unitaires](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_unitaires.yml/badge.svg) |
-| **TI** | Tests d'Intégration | ![Tests intégration](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_integration.yml/badge.svg) |
-| **TF** | Tests end to end (Fonctionnels) | ![Tests end to end (fonctionnels)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_fonctionnels.yml/badge.svg) |
-| **TC** | Tests de Conformité | ![Tests conformite](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_conformite.yml/badge.svg) |
+| **TU** | Tests Unitaires | [![TU - Jest](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_unitaires.yml/badge.svg?branch=main&event=push)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_unitaires.yml?query=branch%3Amain+event%3Apush) |
+| **TI** | Tests d'Intégration | [![TI - vitest](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_integration.yml/badge.svg?branch=main&event=push)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_integration.yml?query=branch%3Amain+event%3Apush) |
+| **TF** | Tests end to end (Fonctionnels) | [![TF - Cypress](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_fonctionnels.yml/badge.svg?branch=main&event=push)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_fonctionnels.yml?query=branch%3Amain+event%3Apush) |
+| **TC** | Tests de Conformité | [![TC - ESLint](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_conformite.yml/badge.svg?branch=main&event=push)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_conformite.yml?query=branch%3Amain+event%3Apush) |
 | **TP** | Tests de Performance | - |
+
+Les badges affichent l'état des tests après un push sur `main`. Cliquez sur un badge pour ouvrir le workflow correspondant : sa dernière exécution figure en tête de liste. Ouvrez cette exécution pour consulter la date, l'heure et le commit testé.
 
 **Technologies utilisées par l'app `Banque EMF` et versions :**
 
