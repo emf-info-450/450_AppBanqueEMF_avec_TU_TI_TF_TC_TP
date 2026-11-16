@@ -69,7 +69,24 @@ Il s'agit d'une application permettant au collaborateur travaillant à l'un ou l
 
 Pour rappel, pour démarrer cette application il vous faudra :
 
-- Utilisez Node.js 26.13.1, version indiquée dans `.nvmrc`. Avec nvm, lancez `nvm install`, puis `nvm use` depuis la racine du projet.
+- Utilisez **Node.js 26.13.1**, version indiquée dans [`.nvmrc`](.nvmrc). Choisissez la méthode adaptée à votre poste :
+  - **Windows ou macOS, sans gestionnaire de versions** : téléchargez cette version depuis l'[archive officielle de Node.js](https://nodejs.org/en/download/archive/v26.13.1), puis utilisez l'installateur `.msi` sous Windows ou `.pkg` sous macOS. Après l'installation, fermez puis rouvrez VS Code et ses terminaux.
+  - **macOS/Linux avec [nvm](https://github.com/nvm-sh/nvm) déjà installé** : depuis la racine du projet, lancez les commandes suivantes. Elles lisent automatiquement `.nvmrc` :
+
+    ```bash
+    nvm install
+    nvm use
+    ```
+
+  - **Windows avec [nvm-windows](https://github.com/nvm-windows/nvm) déjà installé** : depuis la racine du projet, dans **PowerShell**, lisez explicitement la version de `.nvmrc`, puis transmettez-la aux commandes :
+
+    ```powershell
+    $projectNodeVersion = (Get-Content .nvmrc -Raw).Trim()
+    nvm install $projectNodeVersion
+    nvm use $projectNodeVersion
+    ```
+
+- Sur toutes les plateformes, vérifiez la version active avec `node --version` : le résultat attendu est `v26.13.1`.
 - Installez les dépendances avec `npm ci` pour respecter les versions verrouillées dans `package-lock.json`.
 - Lancez Docker Desktop
 - Choisissez l'un des fichiers `docker-compose` suivants selon votre scénario (clic droit sur le fichier puis `compose-up`):

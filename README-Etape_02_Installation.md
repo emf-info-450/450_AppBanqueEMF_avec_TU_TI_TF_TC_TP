@@ -27,7 +27,7 @@ Ce navigateur est nécessaire pour le débogage de l'application.
 
 #### Windows
 
-- Téléchargez et installez la dernière version de NodeJS (<https://nodejs.org/en/download>)  
+- Téléchargez et installez la version de Node.js indiquée dans [`.nvmrc`](.nvmrc) (actuellement **26.13.1**) depuis l'[archive officielle](https://nodejs.org/en/download/archive/v26.13.1), avec l'installateur Windows `.msi`.\
   ⚠️ Fermez absolument toutes les applications ouvertes !
 - Lors de l'installation de NodeJS veillez à **Cocher l'option "Automatically install the necessary tools."** Cette option fera qu'un script sera lancé automatiquement à la fin de l'installation de NodeJS. Il **peut prendre pas mal de temps, il faut le laisser finir proprement**.
 - Pour terminer, dans une console, lancez la commande suivante pour installer nodemon (une version de NodeJS qui redémarrera tout automatiquement à chaque fois qu'un fichier est modifié, très utile en mode développement) :
@@ -40,7 +40,7 @@ Ce navigateur est nécessaire pour le débogage de l'application.
 
 #### Sur MacOS
 
-1. télécharger et installer la dernière version de nodejs (<https://nodejs.org/en/download>)
+1. Télécharger et installer la version de Node.js indiquée dans [`.nvmrc`](.nvmrc) (actuellement **26.13.1**) depuis l'[archive officielle](https://nodejs.org/en/download/archive/v26.13.1), avec l'installateur macOS `.pkg`.
 2. sudo npm install -g nodemon
 
 ## Tester que tout fonctionne correctement
