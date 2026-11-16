@@ -10,12 +10,8 @@
 | **TC** | Tests de Conformité | [![TC - ESLint](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_conformite.yml/badge.svg?branch=main&event=push)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_conformite.yml?query=branch%3Amain+event%3Apush) |
 | **TP** | Tests de Performance | - |
 
-> [!NOTE]
->
-> ✌️ Ces badges affichent l'état de la dernière exécution de tous ces nombreux tests de TU, TI, TF, ... qui sont automatiquement exécutés dès qu'un push est effectué sur la branche `main` ([par la magie des "GitHub Actions" 🔥🔥🔥](.github/workflows)).
->
-> Cliquez sur un badge pour ouvrir le workflow "GitHub Actions" correspondant : sa dernière exécution figure en tête de liste.\
-> 🔎 Ouvrez cette exécution pour consulter la date, l'heure et le commit testé, ainsi que le résultat détaillé de celui-ci.
+<sub>✌️ Ces badges affichent l'état de la dernière exécution de tous ces nombreux tests de TU, TI, TF, ... qui sont automatiquement exécutés dès qu'un push est effectué sur la branche `main` ([par la magie des "GitHub Actions" 🔥🔥🔥](.github/workflows)).</sub><br>
+<sub>Cliquez sur un badge pour ouvrir le workflow "GitHub Actions" correspondant : sa dernière exécution figure en tête de liste. Ouvrez cette exécution pour consulter la date, l'heure et le commit testé, ainsi que **🔎 son résultat détaillé**.</sub>
 
 **Technologies utilisées par l'app `Banque EMF` et versions :**
 
