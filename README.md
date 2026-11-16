@@ -29,6 +29,7 @@
 [![Jest](https://img.shields.io/badge/Jest-TU-C21325?logo=jest&logoColor=white)](https://jestjs.io/)
 [![k6](https://img.shields.io/badge/k6-TP-C21325?logo=k6&logoColor=white)](https://k6.io/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white)](https://github.com/features/actions)
+
 <sub>N.B. 💡 Cliquez sur l'un de ces badges pour afficher la page correspondante.</sub>
 
 <h2>Table des matières</h2>
