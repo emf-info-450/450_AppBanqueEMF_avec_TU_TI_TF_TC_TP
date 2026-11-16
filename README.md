@@ -3,14 +3,19 @@
 **État de la CI de `Banque EMF` (TU, TI, TF, TC) :**
 
 | Type | Description | Badge CI |
-| :---: | :--- | :--- |
+| :---: | :--- | :---: |
 | **TU** | Tests Unitaires | [![TU - Jest](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_unitaires.yml/badge.svg?branch=main&event=push)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_unitaires.yml?query=branch%3Amain+event%3Apush) |
 | **TI** | Tests d'Intégration | [![TI - vitest](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_integration.yml/badge.svg?branch=main&event=push)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_integration.yml?query=branch%3Amain+event%3Apush) |
 | **TF** | Tests end to end (Fonctionnels) | [![TF - Cypress](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_fonctionnels.yml/badge.svg?branch=main&event=push)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_fonctionnels.yml?query=branch%3Amain+event%3Apush) |
 | **TC** | Tests de Conformité | [![TC - ESLint](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_conformite.yml/badge.svg?branch=main&event=push)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_conformite.yml?query=branch%3Amain+event%3Apush) |
 | **TP** | Tests de Performance | - |
 
-Les badges affichent l'état des tests après un push sur `main`. Cliquez sur un badge pour ouvrir le workflow correspondant : sa dernière exécution figure en tête de liste. Ouvrez cette exécution pour consulter la date, l'heure et le commit testé.
+> [!NOTE]
+>
+> ✌️ Ces badges affichent l'état de la dernière exécution de tous ces nombreux tests de TU, TI, TF, ... qui sont automatiquement exécutés dès qu'un push est effectué sur la branche `main` ([par la magie des "GitHub Actions" 🔥🔥🔥](.github/workflows)).
+>
+> Cliquez sur un badge pour ouvrir le workflow "GitHub Actions" correspondant : sa dernière exécution figure en tête de liste.\
+> 🔎 Ouvrez cette exécution pour consulter la date, l'heure et le commit testé, ainsi que le résultat détaillé de celui-ci.
 
 **Technologies utilisées par l'app `Banque EMF` et versions :**
 
@@ -28,6 +33,7 @@ Les badges affichent l'état des tests après un push sur `main`. Cliquez sur un
 [![Jest](https://img.shields.io/badge/Jest-TU-C21325?logo=jest&logoColor=white)](https://jestjs.io/)
 [![k6](https://img.shields.io/badge/k6-TP-C21325?logo=k6&logoColor=white)](https://k6.io/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white)](https://github.com/features/actions)
+<sub>N.B. 💡 Cliquez sur l'un de ces badges pour afficher la page correspondante.</sub>
 
 <h2>Table des matières</h2>
 
