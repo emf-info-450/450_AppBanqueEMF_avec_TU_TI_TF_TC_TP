@@ -42,19 +42,21 @@ export default defineConfig({
   test: {
     environment: 'node',
     setupFiles: ['./tests_integration/setup/test-env.js'],
+    include: ['tests_integration/**/*.spec.js'],
     watchExclude: ['node_modules', 'mysql'],
     coverage: {
       provider: 'v8',
+      reportsDirectory: 'tests_integration/reports/coverage',
       reporter: ['text', 'html', 'lcov'],
     },
     reporters: [
       'default',
       'verbose',
-      ['html', { outputFile: 'tests_integration/reports/tests.html' }],
+      ['html', { outputDir: 'tests_integration/reports' }],
     ],
     testTimeout: 20000,
     sequence: { concurrent: false },
-    threads: false,
+    fileParallelism: false,
   },
 });
 ```

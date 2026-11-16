@@ -4,7 +4,7 @@
 
 services:
     service_mysql_tests:
-        image: mysql:lts
+        image: mysql:9.7.4
         container_name: mysql_db_tests
         restart: always
         environment:

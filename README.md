@@ -1,12 +1,31 @@
 <h1>Module 450<br>Application Banque EMF avec TU, TI, TF, TC et TP</h1>
 
-Application `Banque EMF` avec :
+**État de la CI de `Banque EMF` (TU, TI, TF, TC) :**
 
-- **TU** - tests unitaires => **CI :** ![Tests unitaires](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_unitaires.yml/badge.svg)
-- **TI** - tests d'intégration => **CI :** ![Tests intégration](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_integration.yml/badge.svg)
-- **TF** - Tests end to end (fonctionnels) => **CI :** ![Tests end to end (fonctionnels)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_fonctionnels.yml/badge.svg)
-- **TC** - tests de conformité => **CI :** ![Tests conformite](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_conformite.yml/badge.svg)
-- **TP** - Tests de Performance
+| Type | Description | Badge CI |
+| :---: | :--- | :--- |
+| **TU** | Tests Unitaires | ![Tests unitaires](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_unitaires.yml/badge.svg) |
+| **TI** | Tests d'Intégration | ![Tests intégration](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_integration.yml/badge.svg) |
+| **TF** | Tests end to end (Fonctionnels) | ![Tests end to end (fonctionnels)](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_fonctionnels.yml/badge.svg) |
+| **TC** | Tests de Conformité | ![Tests conformite](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/actions/workflows/tests_conformite.yml/badge.svg) |
+| **TP** | Tests de Performance | - |
+
+**Technologies utilisées par l'app `Banque EMF` et versions :**
+
+[![Module](https://img.shields.io/badge/Module-450-blue)](https://www.modulbaukasten.ch/module/450)
+[![Docker](https://img.shields.io/badge/Docker_compose-it's_magical-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![Node.js](https://img.shields.io/badge/Node.js-26.13.1-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![MySQL](https://img.shields.io/badge/MySQL-9.7.4-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Swagger](https://img.shields.io/badge/Swagger%2FOpenAPI%2Fjsdoc-6.3.0-85EA2D?logo=swagger&logoColor=black)](https://swagger.io/)
+[![Swagger](https://img.shields.io/badge/Swagger%2FUI&hyphen;Express-5.0.1-85EA2D?logo=swagger&logoColor=black)](https://swagger.io/)
+[![phpMyAdmin](https://img.shields.io/badge/PHPMyAdmin-DB%20admin-6C78AF?logo=phpmyadmin&logoColor=white)](https://www.phpmyadmin.net/)
+[![markdownlint](https://img.shields.io/badge/markdownlint-TC_docs-FFC0CB?logo=markdown&logoColor=black)](https://github.com/DavidAnson/markdownlint)
+[![ESLint](https://img.shields.io/badge/ESLint-TC_Code-FFC0CB?logo=eslint&logoColor=black)](https://eslint.org/)
+[![Cypress](https://img.shields.io/badge/Cypress-TF_E2E-C21325?logo=cypress&logoColor=white)](https://www.cypress.io/)
+[![Vitest](https://img.shields.io/badge/Vitest-TI-C21325?logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Jest](https://img.shields.io/badge/Jest-TU-C21325?logo=jest&logoColor=white)](https://jestjs.io/)
+[![k6](https://img.shields.io/badge/k6-TP-C21325?logo=k6&logoColor=white)](https://k6.io/)
+[![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white)](https://github.com/features/actions)
 
 <h2>Table des matières</h2>
 
@@ -50,9 +69,8 @@ Il s'agit d'une application permettant au collaborateur travaillant à l'un ou l
 
 Pour rappel, pour démarrer cette application il vous faudra :
 
-- Dans le terminal, vérifiez que c'est bien la version 22 de NodeJS (au moins) qui est installée pour ce projet avec la commande `node -v`.  
-  Si c'est une version genre v16.20.2 qui s'affiche, lancez la commande `nvm install 22`, puis à nouveau `node -v` (ou tout simplement `nvm install node` pour la dernière version).
-- Faites ensuite un `npm ci`  ou `npm update` pour que les modules NodeJS nécessaires soient téléchargés et/ou mis à jour (seulement la première fois)
+- Utilisez Node.js 26.13.1, version indiquée dans `.nvmrc`. Avec nvm, lancez `nvm install`, puis `nvm use` depuis la racine du projet.
+- Installez les dépendances avec `npm ci` pour respecter les versions verrouillées dans `package-lock.json`.
 - Lancez Docker Desktop
 - Choisissez l'un des fichiers `docker-compose` suivants selon votre scénario (clic droit sur le fichier puis `compose-up`):
   - `docker-compose.dev_node_local.yml` : uniquement MySQL + phpMyAdmin dans Docker, NodeJS reste lancé en local (exécution classique actuelle).
@@ -108,6 +126,7 @@ Cette page vous permettra aussi de directement tester ces APIs.
 
 Des automatismes GitHub de CI ont été ajoutés dans ce projet afin :
 
+- d'exécuter automatiquement l'ensemble des tests unitaires lorsqu'un nouveau commit/push est fait sur la branche `main` (Voir [.github/workflows/tests_unitaires.yml](.github/workflows/tests_unitaires.yml))
 - d'exécuter automatiquement l'ensemble des tests d'intégration lorsqu'un nouveau commit/push est fait sur la branche `main` (Voir [.github/workflows/tests_integration.yml](.github/workflows/tests_integration.yml))
 - d'exécuter automatiquement l'ensemble des tests end to end (fonctionnels) lorsqu'un nouveau commit/push est fait sur la branche `main` (Voir [.github/workflows/tests_fonctionnels.yml](.github/workflows/tests_fonctionnels.yml))
 - d'exécuter automatiquement l'ensemble des tests de conformité lorsqu'un nouveau commit/push est fait sur la branche `main` (Voir [.github/workflows/tests_conformite.yml](.github/workflows/tests_conformite.yml))

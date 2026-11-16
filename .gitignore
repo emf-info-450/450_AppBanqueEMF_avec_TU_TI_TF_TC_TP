@@ -23,3 +23,7 @@ mysql/data-test/*
 # Les fichiers dans node_modules qu'on peut télécharger avec la commande 'npm update'
 node_modules/*
 
+# Rapports de couverture générés
+/tests_unitaires/reports/coverage/
+/tests_integration/reports/coverage/
+

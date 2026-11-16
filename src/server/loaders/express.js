@@ -3,7 +3,6 @@ import cors from 'cors';
 import compression from 'compression';
 import { CONFIG_API_BASE_URL, CONFIG_PUBLIC_HTML_LOCATION } from './../config/index.js';
 import routes from './../api/routes/index.js';
-import bodyParser from 'body-parser';
 
 export default async (app) => {
     console.log('[express]');
@@ -20,8 +19,8 @@ export default async (app) => {
     // Configurer le comportement de notre application
     app.enable('trust proxy');
     app.use(cors());
-    app.use(bodyParser.urlencoded({ extended: false }));
-    app.use(bodyParser.json());
+    app.use(express.urlencoded({ extended: false }));
+    app.use(express.json());
 
     // Et de notre site web
     app.use(compression());

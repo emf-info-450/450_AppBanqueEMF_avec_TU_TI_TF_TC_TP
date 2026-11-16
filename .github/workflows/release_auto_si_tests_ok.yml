@@ -26,7 +26,7 @@ jobs:
         steps:
             - name: Verify all required test workflows succeeded on this commit
               id: gates
-              uses: actions/github-script@v7
+              uses: actions/github-script@v9.0.0
               with:
                   script: |
                       const required = [
@@ -78,7 +78,7 @@ jobs:
             - name: Read version from package.json at tested commit
               id: version
               if: steps.gates.outputs.all_ok == 'true'
-              uses: actions/github-script@v7
+              uses: actions/github-script@v9.0.0
               with:
                   script: |
                       const ref = context.payload.workflow_run.head_sha;
@@ -140,7 +140,7 @@ jobs:
             - name: Check if tag already exists
               id: check_tag
               if: steps.gates.outputs.all_ok == 'true'
-              uses: actions/github-script@v7
+              uses: actions/github-script@v9.0.0
               with:
                   script: |
                       const tag = `${{ steps.version.outputs.tag }}`;
@@ -163,7 +163,7 @@ jobs:
 
             - name: Create GitHub release (and tag)
               if: steps.gates.outputs.all_ok == 'true' && steps.check_tag.outputs.exists == 'false'
-              uses: actions/github-script@v7
+              uses: actions/github-script@v9.0.0
               with:
                   script: |
                       const version = `${{ steps.version.outputs.version }}`;

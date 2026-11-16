@@ -1,6 +1,6 @@
 {
     "name": "450-appbanque-avec-tu-ti-tf-tc-tp",
-    "version": "1.1.2",
+    "version": "2.0.1",
     "description": "Projet NodeJS pour l'application Banque EMF / Module 450",
     "keywords": [
         "node.js",
@@ -33,7 +33,7 @@
         "ti:console": "vitest --watch",
         "ti:ui": "npx vitest --ui",
         "ti:junit-report": "vitest run --reporter=default --reporter=junit --outputFile=tests_integration/reports/junit.xml",
-        "ti:junit-report:show": "npx http-server tests_integration/reports -o tests.html",
+        "ti:junit-report:show": "vite preview --outDir tests_integration/reports --open",
         "tf": "npx cypress open",
         "tf:ui": "npx cypress open",
         "tf:console": "npx cypress run",
@@ -44,39 +44,51 @@
         "tp:perf": "k6 run tests_performance/k6-load.js",
         "tp:perf:dashboard": "cross-env K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_OPEN=true K6_WEB_DASHBOARD_EXPORT=tests_performance/k6-report.html k6 run tests_performance/k6-load.js"
     },
+    "overrides": {
+        "@jest/reporters": {
+            "glob": "14.0.6"
+        },
+        "jest-config": {
+            "glob": "14.0.6"
+        },
+        "jest-runtime": {
+            "glob": "14.0.6"
+        },
+        "swagger-jsdoc": {
+            "glob": "14.0.6"
+        },
+        "test-exclude": {
+            ".": "8.0.0",
+            "glob": "14.0.6",
+            "minimatch": "11.0.8"
+        }
+    },
     "dependencies": {
-        "@types/uuid": "^11.0.0",
-        "body-parser": "^2.2.2",
-        "compression": "^1.8.1",
+        "compression": "^1.8.2",
         "cors": "^2.8.6",
-        "dotenv": "^17.3.1",
-        "express": "^5.2.1",
-        "mysql2": "^3.20.0",
-        "supertest": "^7.2.2",
-        "swagger-ui-express": "^5.0.1",
-        "uuid": "^13.0.0"
+        "dotenv": "^18.0.10",
+        "express": "^5.3.0",
+        "mysql2": "^3.24.6",
+        "swagger-jsdoc": "^6.3.0",
+        "swagger-ui-express": "^5.0.1"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
-        "@types/uuid": "^11.0.0",
-        "@vitest/coverage-v8": "4.1.2",
-        "@vitest/ui": "4.1.2",
-        "body-parser": "^2.2.2",
-        "compression": "^1.8.1",
-        "cors": "^2.8.6",
+        "@vitest/coverage-v8": "5.1.0",
+        "@vitest/ui": "5.1.0",
         "cross-env": "^10.1.0",
-        "cypress": "^15.13.0",
-        "dotenv": "^17.3.1",
-        "eslint": "^10.1.0",
-        "express": "^5.2.1",
-        "globals": "^17.4.0",
-        "jest": "^30.3.0",
-        "mysql2": "^3.20.0",
-        "supertest": "^7.2.2",
-        "swagger-jsdoc": "^6.2.8",
-        "swagger-ui-express": "^5.0.1",
-        "uuid": "^13.0.0",
-        "vitest": "4.1.2",
-        "yaml": "^2.8.3"
+        "cypress": "^16.3.0",
+        "eslint": "^10.15.0",
+        "globals": "^17.14.0",
+        "jest": "^30.5.2",
+        "supertest": "^7.3.2",
+        "vite": "8.3.8",
+        "vitest": "5.1.0"
+    },
+    "engines": {
+        "node": "^26.13.1"
+    },
+    "allowScripts": {
+        "cypress@16.3.0": true
     }
 }

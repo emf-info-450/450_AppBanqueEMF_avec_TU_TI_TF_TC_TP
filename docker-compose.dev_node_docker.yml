@@ -34,7 +34,7 @@ services:
     #######################################
 
     service_mysql:
-        image: mysql:lts
+        image: mysql:9.7.4
         container_name: mysql_db
         restart: always
         environment:

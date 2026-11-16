@@ -11,6 +11,7 @@ export default defineConfig({
         ],
         coverage: {
             provider: 'v8',
+            reportsDirectory: 'tests_integration/reports/coverage',
             reporter: ['text', 'html', 'lcov'],
         },
 
@@ -21,18 +22,18 @@ export default defineConfig({
         reporters: [
             'default',
             'verbose',
-            ['html', { outputFile: 'tests_integration/reports/tests.html' }],
+            ['html', { outputDir: 'tests_integration/reports' }],
         ],
         //
         // MEGA IMPORTANT car sinon la BD sera effacé par un test qui remettrait la BD dans son état initial
         // alors qu'un autre test est en train d'espérer la présence des tables...
-        // => threads: false
+        // => fileParallelism: false
         // => concurrent: false
         //
         testTimeout: 20000,
         sequence: {
             concurrent: false,
         },
-        threads: false,
+        fileParallelism: false,
     },
 });
