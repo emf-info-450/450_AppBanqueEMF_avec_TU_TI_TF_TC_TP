@@ -1,11 +1,71 @@
-# Protocole de Test –  Banque EMF
+# Protocole de test – Banque EMF
 
 ## 1. Contexte
 
-Ce protocole de tests est établi selon le concept de test [EMF Banque V1.1](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md).
+Ce protocole de tests est établi selon [le concept de test - EMF Banque V1.1](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md).
 
-**Date**: 04/03/2026  
-**Testeur**: Otto GRAF
+**Date** : 04/03/2026\
+**Testeur** : Otto GRAF
+
+### 1.1 Traçabilité de la campagne historique
+
+Les versions et révisions ci-dessous fixent un cadre précis et permettent la reproductibilité.
+
+| Élément | Référence retenue pour l'exemple |
+| :--- | :--- |
+| Version applicative | Banque EMF **1.0.0**, selon le [`package.json` de cette révision](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/blob/698c8608187ae918c46f8611107c81a8e3ea5764/package.json) |
+| Commit de référence | [`698c860`](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/commit/698c8608187ae918c46f8611107c81a8e3ea5764) |
+| Environnement | Configuration détaillée ci-dessous |
+| Données initiales | Base `db_banque_emf_tests`, initialisée avec le [script SQL de la révision retenue](https://github.com/emf-info-450/450_AppBanqueEMF_avec_TU_TI_TF_TC_TP/blob/698c8608187ae918c46f8611107c81a8e3ea5764/mysql/banque-tests.sql). L'état réel de la BD après campagne de tests n'est pas archivé. |
+| Preuves | [Résultats consignés ci-dessous](#2-tests-effectués). Aucun journal, rapport ou lien vers une exécution CI datée ne permet de corroborer cette campagne. |
+
+### 1.2 Versions des composants
+
+| Composant | Version |
+| :--- | :--- |
+| Système d'exploitation | Ubuntu 24.04.3 LTS, x86_64 |
+| Node.js | 20.20.0 |
+| npm | 10.8.2 |
+| Google Chrome | 145.0.7632.116, Linux, headless |
+| MySQL | 8.4.8 |
+| k6 | 1.6.0 |
+| Docker Engine | 28.5.1 |
+| Docker Compose | 2.39.4 |
+| phpMyAdmin | 5.2.3 |
+| Bootstrap (CSS et JS via CDN) | 5.3.0 |
+| `@types/uuid` | 10.0.0 |
+| `body-parser` | 2.2.2 |
+| `compression` | 1.8.1 |
+| `cors` | 2.8.6 |
+| `dotenv` | 17.2.4 |
+| `express` | 5.2.1 |
+| `mysql2` | 3.16.3 |
+| `supertest` | 7.2.2 |
+| `swagger-jsdoc` | 6.2.8 |
+| `swagger-ui-express` | 5.0.1 |
+| `uuid` | 11.1.0 |
+| `@eslint/js` | 9.39.2 |
+| `@vitest/coverage-v8` | 4.0.6 |
+| `@vitest/ui` | 4.0.6 |
+| `cypress` | 15.10.0 |
+| `eslint` | 9.39.2 |
+| `globals` | 15.15.0 |
+| `vitest` | 4.0.6 |
+| `yaml` | 2.8.2 |
+| `jest` | 30.2.0 |
+| Vite (dépendance de Vitest) | 7.3.1 |
+
+>>[!NOTE]
+>>**Astuce pour compléter le tableau**  
+>>
+>>La commande ci-dessous (fonctionne sous macOS et Windows) affiche les noms et les versions exactes des dépendances directes.  
+>>Elles sont lues de `package-lock.json` (toujours utiliser le fichier de verrouillage **de la révision testée** !)  
+>>Les versions des outils externes (Node.js, navigateur, k6, OS, etc.) sont à relever séparément.
+>>
+>>```sh
+>>node -e "const {packages} = require('./package-lock.json'); const root = packages['']; console.table(Object.keys({...root.dependencies, ...root.devDependencies}).sort().map(nom => ({librairie: nom, version: packages['node_modules/' + nom].version})));"
+>>```
+>>
 
 ## 2. Tests effectués
 
@@ -13,97 +73,96 @@ Ce protocole de tests est établi selon le concept de test [EMF Banque V1.1](./C
 
 #### 2.1.1 Tests unitaires
 
-| ID | Etat | Commentaires |
-|---|---|---|
-| [UNIT-UTIL-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L159) | :white_check_mark: réussi |  |
-| [UNIT-UTIL-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L160) | :white_check_mark: réussi |  |
-| [UNIT-UTIL-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L161) | :white_check_mark: réussi |  |
-| [UNIT-UTIL-04](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L162) | :white_check_mark: réussi |  |
-| [UNIT-UTIL-05](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L163) | :white_check_mark: réussi |  |
+| ID | État | Commentaires |
+| --- | --- | --- |
+| [UNIT-UTIL-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-unit-util-01) | :white_check_mark: réussi | |
+| [UNIT-UTIL-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-unit-util-02) | :white_check_mark: réussi | |
+| [UNIT-UTIL-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-unit-util-03) | :white_check_mark: réussi | |
+| [UNIT-UTIL-04](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-unit-util-04) | :white_check_mark: réussi | |
+| [UNIT-UTIL-05](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-unit-util-05) | :white_check_mark: réussi | |
 
 #### 2.1.2 Tests d’intégration (et unitaires) de l'API
 
-| ID | Etat | Commentaires |
-|---|---|---|
-| [API-CLIENT-CREER-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L175) | :white_check_mark: réussi |  |
-| [API-CLIENT-CREER-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L176) | :white_check_mark: réussi |  |
-| [API-CLIENT-CREER-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L177) | :white_check_mark: réussi |  |
-| [API-CLIENT-CREER-04](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L178) | :white_check_mark: réussi |  |
-| [API-CLIENT-LISTE-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L179) | :white_check_mark: réussi |  |
-| [API-CLIENT-LISTE-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L180) |:white_check_mark: réussi  |  |
-| [API-COMPTE-CREER-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L181) | :white_check_mark: réussi |  |
-| [API-COMPTE-CREER-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L182) | :white_check_mark: réussi |  |
-| [API-COMPTE-CREER-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L183) | :white_check_mark: réussi |  |
-| [API-COMPTE-CREER-04](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L184) | :white_check_mark: réussi |  |
-| [UNIT-COMPTE-CREER-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L185) | :white_check_mark: réussi |  |
-| [UNIT-COMPTE-CREER-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L186) | :white_check_mark: réussi |  |
-| [UNIT-COMPTE-CREER-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L187) | :white_check_mark: réussi |  |
-| [API-COMPTE-FERMER-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L188) | :white_check_mark: réussi |  |
-| [API-COMPTE-FERMER-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L189) | :white_check_mark: réussi |  |
-| [API-COMPTE-FERMER-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L190) | :white_check_mark: réussi |  |
-| [API-COMPTE-DETAIL-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L191) | :white_check_mark: réussi |  |
-| [API-COMPTE-DETAIL-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L192) | :white_check_mark: réussi |  |
-| [UNIT-COMPTE-PAR-IBAN-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L193) | :white_check_mark: réussi |  |
-| [UNIT-COMPTE-PAR-IBAN-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L194) | :white_check_mark: réussi |  |
-| [UNIT-COMPTE-PAR-IBAN-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L195) | :white_check_mark: réussi |  |
-| [API-COMPTE-RETIRER-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L196) | :white_check_mark: réussi |  |
-| [API-COMPTE-RETIRER-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L197) | :white_check_mark: réussi |  |
-| [API-COMPTE-RETIRER-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L198) | :white_check_mark: réussi |  |
-| [API-COMPTE-RETIRER-04](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L199) | :white_check_mark: réussi |  |
-| [API-COMPTE-RETIRER-05](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L153) | :white_check_mark: réussi |  |
-| [API-COMPTE-VERSER-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L200) | :white_check_mark: réussi |  |
-| [API-COMPTE-VERSER-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L201) | :white_check_mark: réussi |  |
-| [API-COMPTE-VERSER-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L202) | :white_check_mark: réussi |  |
-| [API-COMPTE-VERSER-04](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L203) | :white_check_mark: réussi |  |
-| [API-COMPTE-VIREMENT-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L204) | :white_check_mark: réussi |  |
-| [API-COMPTE-VIREMENT-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L205) | :white_check_mark: réussi |  |
-| [API-COMPTE-VIREMENT-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L206) | :white_check_mark: réussi |  |
-| [API-COMPTE-VIREMENT-04](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L207) | :white_check_mark: réussi |  |
-| [API-COMPTE-VIREMENT-05](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L208) | :white_check_mark: réussi |  |
-| [API-COMPTE-VIREMENT-06](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L209) | :white_check_mark: réussi |  |
-| [API-COMPTE-LISTE-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L210) | :white_check_mark: réussi |  |
-| [API-COMPTE-LISTE-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L211) | :white_check_mark: réussi |  |
+| ID | État | Commentaires |
+| --- | --- | --- |
+| [API-CLIENT-CREER-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-client-creer-01) | :white_check_mark: réussi | |
+| [API-CLIENT-CREER-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-client-creer-02) | :white_check_mark: réussi | |
+| [API-CLIENT-CREER-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-client-creer-03) | :white_check_mark: réussi | |
+| [API-CLIENT-CREER-04](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-client-creer-04) | :white_check_mark: réussi | |
+| [API-CLIENT-LISTE-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-client-liste-01) | :white_check_mark: réussi | |
+| [API-CLIENT-LISTE-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-client-liste-02) | :white_check_mark: réussi | |
+| [API-COMPTE-CREER-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-creer-01) | :white_check_mark: réussi | |
+| [API-COMPTE-CREER-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-creer-02) | :white_check_mark: réussi | |
+| [API-COMPTE-CREER-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-creer-03) | :white_check_mark: réussi | |
+| [API-COMPTE-CREER-04](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-creer-04) | :white_check_mark: réussi | |
+| [UNIT-COMPTE-CREER-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-unit-compte-creer-01) | :white_check_mark: réussi | |
+| [UNIT-COMPTE-CREER-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-unit-compte-creer-02) | :white_check_mark: réussi | |
+| [UNIT-COMPTE-CREER-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-unit-compte-creer-03) | :white_check_mark: réussi | |
+| [API-COMPTE-FERMER-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-fermer-01) | :white_check_mark: réussi | |
+| [API-COMPTE-FERMER-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-fermer-02) | :white_check_mark: réussi | |
+| [API-COMPTE-FERMER-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-fermer-03) | :white_check_mark: réussi | |
+| [API-COMPTE-DETAIL-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-detail-01) | :white_check_mark: réussi | |
+| [API-COMPTE-DETAIL-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-detail-02) | :white_check_mark: réussi | |
+| [UNIT-COMPTE-PAR-IBAN-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-unit-compte-par-iban-01) | :white_check_mark: réussi | |
+| [UNIT-COMPTE-PAR-IBAN-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-unit-compte-par-iban-02) | :white_check_mark: réussi | |
+| [UNIT-COMPTE-PAR-IBAN-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-unit-compte-par-iban-03) | :white_check_mark: réussi | |
+| [API-COMPTE-RETIRER-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-retirer-01) | :white_check_mark: réussi | |
+| [API-COMPTE-RETIRER-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-retirer-02) | :white_check_mark: réussi | |
+| [API-COMPTE-RETIRER-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-retirer-03) | :white_check_mark: réussi | |
+| [API-COMPTE-RETIRER-04](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-retirer-04) | :white_check_mark: réussi | |
+| [API-COMPTE-RETIRER-05](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-retirer-05) | :white_check_mark: réussi | |
+| [API-COMPTE-VERSER-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-verser-01) | :white_check_mark: réussi | |
+| [API-COMPTE-VERSER-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-verser-02) | :white_check_mark: réussi | |
+| [API-COMPTE-VERSER-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-verser-03) | :white_check_mark: réussi | |
+| [API-COMPTE-VERSER-04](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-verser-04) | :white_check_mark: réussi | |
+| [API-COMPTE-VIREMENT-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-virement-01) | :white_check_mark: réussi | |
+| [API-COMPTE-VIREMENT-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-virement-02) | :white_check_mark: réussi | |
+| [API-COMPTE-VIREMENT-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-virement-03) | :white_check_mark: réussi | |
+| [API-COMPTE-VIREMENT-04](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-virement-04) | :white_check_mark: réussi | |
+| [API-COMPTE-VIREMENT-05](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-virement-05) | :white_check_mark: réussi | |
+| [API-COMPTE-VIREMENT-06](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-virement-06) | :white_check_mark: réussi | |
+| [API-COMPTE-LISTE-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-liste-01) | :white_check_mark: réussi | |
+| [API-COMPTE-LISTE-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-api-compte-liste-02) | :white_check_mark: réussi | |
 
 #### 2.1.3 Tests end-to-end
 
-| ID | Etat | Commentaires |
-|---|---|---|
-| [UI-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L224) | :white_check_mark: réussi |  |
-| [UI-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L225) | :white_check_mark: réussi |  |
-| [UI-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L226) | :white_check_mark: réussi |  |
-
+| ID | État | Commentaires |
+| :--- | :--- | :--- |
+| [UI-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-ui-01) | :white_check_mark: réussi | |
+| [UI-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-ui-02) | :white_check_mark: réussi | |
+| [UI-03](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-ui-03) | :white_check_mark: réussi | |
 
 ### 2.2 Non fonctionnels
 
 #### 2.2.1 Performance
 
-| ID | Etat | Commentaires |
-|---|---|---|
-| [UI-PERF-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L239) | :white_check_mark: réussi |  |
-| [PERF-LOAD-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L240) | :white_check_mark: réussi |  |
+| ID | État | Commentaires |
+| :--- | :--- | :--- |
+| [UI-PERF-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-ui-perf-01) | :white_check_mark: réussi | |
+| [PERF-LOAD-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-perf-load-01) | :white_check_mark: réussi | |
 
 #### 2.2.2 Conformité
 
-| ID | Etat | Commentaires |
-|---|---|---|
-| [C-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L147) | :white_check_mark: réussi |  |
-| [C-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#L148) | :white_check_mark: réussi |  |
+| ID | État | Commentaires |
+| :--- | :--- | :--- |
+| [C-01](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-c-01) | :white_check_mark: réussi | |
+| [C-02](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md#cas-c-02) | :white_check_mark: réussi | |
 
-## 3 Interprétation du résultat
+## 3. Interprétation du résultat
 
 ### 3.1 Métriques
 
--   100% des cas de test réussissent
+- 100 % des cas de test réussissent
 
-### 3.2 Risque résiduel
+### 3.2 Risques résiduels
 
--   Les tests d'acceptation utilisateur n'ont pas été effectués. Il est possible que les cas de test ne couvrent pas tous les cas d'utilisation.
+- Les tests d'acceptation utilisateur n'ont pas été effectués. Il est possible que les cas de test ne couvrent pas tous les cas d'utilisation.
 
 ### 3.3 Leçons apprises
 
 Les fonctionnalités de base des API sont robustes et l'application résiste à la charge prévue.
 
-### 4 Conclusion et Recommandation
+## 4. Conclusion et recommandation
 
--   Le cas du retrait sans sold insuffisant a été réglé.
--   L'application est fonctionnelle est peut être soumise au client pour validation.
+- Le défaut permettant un retrait malgré un solde insuffisant a été corrigé.
+- L'application est fonctionnelle et peut être soumise au client pour validation.
