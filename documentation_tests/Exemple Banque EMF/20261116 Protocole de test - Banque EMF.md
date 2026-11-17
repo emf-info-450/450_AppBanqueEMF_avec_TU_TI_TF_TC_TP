@@ -5,7 +5,7 @@
 Ce protocole de tests est établi selon [le concept de test - EMF Banque V1.1](./Concept%20de%20test%20-%20Banque%20EMF%20v1.1.md).
 
 **Date** : 16/11/2026\
-**Testeur** : GitHub Actions, exécution automatisée des tests le 16.11.2026
+**Testeur** : Otto GRAF + GitHub Actions, exécution automatisée des tests le 16.11.2026
 
 ### 1.1 Traçabilité de la campagne historique
 
