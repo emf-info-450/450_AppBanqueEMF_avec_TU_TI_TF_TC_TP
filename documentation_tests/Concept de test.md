@@ -121,7 +121,7 @@ Les défauts constatés seront classés selon leur gravité d'après l'échelle 
 - ...
 
 ### 8.3 Livrables finaux
--   Rapport de test
+-   Protocole de test
 -   Liste des défauts ouverts
 -   Leçons apprises
 -   Décision de mise en production
